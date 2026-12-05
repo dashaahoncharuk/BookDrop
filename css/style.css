@@ -101,7 +101,7 @@ button {
   --icon-size: 1.15rem;
   --icon-filter: brightness(0) invert(1);
 
-  --hero-bg-image: url('../assets/images/hero_bg.png');
+  --hero-bg-image: url('../assets/images/hero_bg.webp');
   --hero-fade-rgb: 18 18 18;
   --hero-fade-alpha-mid: 0.6;
 
@@ -228,7 +228,7 @@ button {
   --color-accent-mint-bg: var(--emerald-50);
   --icon-filter: brightness(0) opacity(0.85);
 
-  --hero-bg-image: url('../assets/images/hero_bg_light.png');
+  --hero-bg-image: url('../assets/images/hero_bg_light.webp');
   --hero-fade-rgb: 249 250 251;
   --hero-fade-alpha-mid: 0.75;
 }
@@ -294,7 +294,7 @@ a {
 .logo {
   display: flex;
   align-items: center;
-  gap: var(--space-0-5);
+  gap: 0;
   line-height: 1;
   color: var(--color-text-primary);
   font-family: var(--font-heading);
@@ -304,7 +304,7 @@ a {
   flex-shrink: 0;
   width: 28px;
   height: 24px;
-  margin-right: 1px;
+  margin-right: -5px;
 }
 
 .logo-text {

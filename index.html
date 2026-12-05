@@ -23,32 +23,8 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer">
 
   <!-- 3. Tailwind CSS Play CDN та конфігурація теми -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              bg: '#121212',
-              surface: '#18181B',
-              raised: '#27272A',
-              border: '#3F3F46',
-              primary: '#4F46E5',
-              violet: '#6366F1',
-              mint: '#10B981',
-            }
-          },
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            display: ['Raleway', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
-
+  <link rel="stylesheet" href="css/tailwind.min.css">
+  
   <!-- Запобігання мерехтінню теми перед завантаженням DOM -->
   <script>
     (() => {
@@ -84,6 +60,7 @@
   <script src="js/store.js" defer></script>
   <script src="js/app.js" defer></script>
   <script src="js/plugins.js" defer></script>
+  <script src="js/page-ui.js" defer></script>
 </head>
 <body class="bg-zinc-50 text-zinc-900 dark:bg-[#121212] dark:text-[#F9FAFB] font-sans antialiased transition-colors duration-300 selection:bg-indigo-600 selection:text-white">
 
@@ -138,7 +115,7 @@
       <!-- Панель дій користувача -->
       <div class="header-actions flex items-center gap-2 sm:gap-3">
         <!-- Кнопка швидкого перемикання теми (світла / темна) -->
-        <button type="button" class="btn-theme flex items-center justify-center w-11 h-11 md:w-10 md:h-10 rounded-lg hover:border-indigo-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400" aria-label="Перемкнути тему сайту">
+        <button type="button" data-theme-toggle class="btn-theme flex items-center justify-center w-11 h-11 md:w-10 md:h-10 rounded-lg hover:border-indigo-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400" aria-label="Перемкнути тему сайту">
           <i class="fa-solid fa-circle-half-stroke text-base" aria-hidden="true"></i>
         </button>
 
