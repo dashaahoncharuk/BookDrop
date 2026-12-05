@@ -185,15 +185,17 @@
       <!-- Фонове відео: autoplay, muted, loop, playsinline обов'язкові для роботи -->
       <div class="hero-video-bg absolute inset-0 w-full h-full pointer-events-none z-0 overflow-hidden">
         <video
-          class="w-full h-full object-cover object-right"
-          autoplay
-          muted
-          loop
-          playsinline
-          preload="auto"
-          poster="assets/images/hero_bg.png">
-          <source src="assets/images/hero-animated.mp4" type="video/mp4">
-        </video>
+    id="hero-video"
+    class="w-full h-full object-cover object-right"
+    muted
+    loop
+    playsinline
+    preload="none"
+    poster="assets/images/hero_bg.webp">
+    <source
+        data-src="assets/images/hero-optimized.mp4"
+        type="video/mp4">
+</video>
         <!-- Градієнтний оверлей для забезпечення контрасту за WCAG AA -->
         <div class="hero-overlay"></div>
       </div>
@@ -331,80 +333,36 @@
       </div>
 
       <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <li class="flip-card">
-          <div class="flip-card__inner" tabindex="0" role="button" aria-pressed="false" aria-label="Перевернути картку «Вайб-пошук»">
-            <!-- Лицьова сторона -->
-            <div class="flip-card__face group relative flex flex-col h-full p-6 bg-white dark:bg-[#18181B] border border-zinc-200 dark:border-[#3F3F46] rounded-2xl shadow-sm dark:shadow-none">
-              <div class="w-12 h-12 rounded-xl bg-zinc-100 dark:bg-[#27272A] border border-zinc-200 dark:border-[#3F3F46] flex items-center justify-center mb-5">
-                <img src="assets/icons/icon-mood.svg" onerror="this.onerror=null; this.src='assets/icons/icon-mood.png';" alt="" aria-hidden="true" class="w-6 h-6">
-              </div>
-              <h3 class="text-lg font-bold text-zinc-900 dark:text-white">Вайб-пошук</h3>
-              <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-2 leading-relaxed">Вайб-пошук замість полиць: знайди книгу під настрій</p>
-            </div>
-            <!-- Зворотна сторона: велика іконка -->
-            <div class="flip-card__face flip-card__back bg-white dark:bg-[#18181B] border border-indigo-500/60 rounded-2xl shadow-xl shadow-indigo-500/10">
-              <div class="w-28 h-28 rounded-2xl bg-zinc-100 dark:bg-[#27272A] flex items-center justify-center">
-                <img src="assets/icons/icon-mood.svg" onerror="this.onerror=null; this.src='assets/icons/icon-mood.png';" alt="" aria-hidden="true" class="w-20 h-20 object-contain">
-              </div>
-            </div>
+        <li class="feature-card relative flex flex-col h-full p-6 bg-white dark:bg-[#18181B] border border-zinc-200 dark:border-[#3F3F46] rounded-2xl shadow-sm dark:shadow-none transition-all duration-300 motion-safe:hover:-translate-y-1 hover:border-indigo-500 hover:shadow-lg">
+          <div class="w-12 h-12 rounded-xl bg-zinc-100 dark:bg-[#27272A] border border-zinc-200 dark:border-[#3F3F46] flex items-center justify-center mb-5">
+            <img src="assets/icons/icon-mood.svg" onerror="this.onerror=null; this.src='assets/icons/icon-mood.png';" alt="" aria-hidden="true" loading="lazy" decoding="async" width="24" height="24" class="w-6 h-6">
           </div>
+          <h3 class="text-lg font-bold text-zinc-900 dark:text-white">Вайб-пошук</h3>
+          <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-2 leading-relaxed">Вайб-пошук замість полиць: знайди книгу під настрій</p>
         </li>
 
-        <li class="flip-card">
-          <div class="flip-card__inner" tabindex="0" role="button" aria-pressed="false" aria-label="Перевернути картку «Рівень напруги»">
-            <!-- Лицьова сторона -->
-            <div class="flip-card__face group relative flex flex-col h-full p-6 bg-white dark:bg-[#18181B] border border-zinc-200 dark:border-[#3F3F46] rounded-2xl shadow-sm dark:shadow-none">
-              <div class="w-12 h-12 rounded-xl bg-zinc-100 dark:bg-[#27272A] border border-zinc-200 dark:border-[#3F3F46] flex items-center justify-center mb-5">
-                <img src="assets/icons/icon-suspense.svg" onerror="this.onerror=null; this.src='assets/icons/icon-suspense.png';" alt="" aria-hidden="true" class="w-6 h-6">
-              </div>
-              <h3 class="text-lg font-bold text-zinc-900 dark:text-white">Рівень напруги (1–10)</h3>
-              <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-2 leading-relaxed">Шкала 1–10 показує рівень напруги та саспенсу</p>
-            </div>
-            <!-- Зворотна сторона: велика іконка -->
-            <div class="flip-card__face flip-card__back bg-white dark:bg-[#18181B] border border-indigo-500/60 rounded-2xl shadow-xl shadow-indigo-500/10">
-              <div class="w-28 h-28 rounded-2xl bg-zinc-100 dark:bg-[#27272A] flex items-center justify-center">
-                <img src="assets/icons/icon-suspense.svg" onerror="this.onerror=null; this.src='assets/icons/icon-suspense.png';" alt="" aria-hidden="true" class="w-20 h-20 object-contain">
-              </div>
-            </div>
+        <li class="feature-card relative flex flex-col h-full p-6 bg-white dark:bg-[#18181B] border border-zinc-200 dark:border-[#3F3F46] rounded-2xl shadow-sm dark:shadow-none transition-all duration-300 motion-safe:hover:-translate-y-1 hover:border-indigo-500 hover:shadow-lg">
+          <div class="w-12 h-12 rounded-xl bg-zinc-100 dark:bg-[#27272A] border border-zinc-200 dark:border-[#3F3F46] flex items-center justify-center mb-5">
+            <img src="assets/icons/icon-suspense.svg" onerror="this.onerror=null; this.src='assets/icons/icon-suspense.png';" alt="" aria-hidden="true" loading="lazy" decoding="async" width="24" height="24" class="w-6 h-6">
           </div>
+          <h3 class="text-lg font-bold text-zinc-900 dark:text-white">Рівень напруги (1–10)</h3>
+          <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-2 leading-relaxed">Шкала 1–10 показує рівень напруги та саспенсу</p>
         </li>
 
-        <li class="flip-card">
-          <div class="flip-card__inner" tabindex="0" role="button" aria-pressed="false" aria-label="Перевернути картку «Щоденник читання»">
-            <!-- Лицьова сторона -->
-            <div class="flip-card__face group relative flex flex-col h-full p-6 bg-white dark:bg-[#18181B] border border-zinc-200 dark:border-[#3F3F46] rounded-2xl shadow-sm dark:shadow-none">
-              <div class="w-12 h-12 rounded-xl bg-zinc-100 dark:bg-[#27272A] border border-zinc-200 dark:border-[#3F3F46] flex items-center justify-center mb-5">
-                <img src="assets/icons/icon-tracker.svg" onerror="this.onerror=null; this.src='assets/icons/icon-tracker.png';" alt="" aria-hidden="true" class="w-6 h-6">
-              </div>
-              <h3 class="text-lg font-bold text-zinc-900 dark:text-white">Щоденник читання</h3>
-              <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-2 leading-relaxed">Щоденник читання та простір збережених заміток</p>
-            </div>
-            <!-- Зворотна сторона: велика іконка -->
-            <div class="flip-card__face flip-card__back bg-white dark:bg-[#18181B] border border-indigo-500/60 rounded-2xl shadow-xl shadow-indigo-500/10">
-              <div class="w-28 h-28 rounded-2xl bg-zinc-100 dark:bg-[#27272A] flex items-center justify-center">
-                <img src="assets/icons/icon-tracker.svg" onerror="this.onerror=null; this.src='assets/icons/icon-tracker.png';" alt="" aria-hidden="true" class="w-20 h-20 object-contain">
-              </div>
-            </div>
+        <li class="feature-card relative flex flex-col h-full p-6 bg-white dark:bg-[#18181B] border border-zinc-200 dark:border-[#3F3F46] rounded-2xl shadow-sm dark:shadow-none transition-all duration-300 motion-safe:hover:-translate-y-1 hover:border-indigo-500 hover:shadow-lg">
+          <div class="w-12 h-12 rounded-xl bg-zinc-100 dark:bg-[#27272A] border border-zinc-200 dark:border-[#3F3F46] flex items-center justify-center mb-5">
+            <img src="assets/icons/icon-tracker.svg" onerror="this.onerror=null; this.src='assets/icons/icon-tracker.png';" alt="" aria-hidden="true" loading="lazy" decoding="async" width="24" height="24" class="w-6 h-6">
           </div>
+          <h3 class="text-lg font-bold text-zinc-900 dark:text-white">Щоденник читання</h3>
+          <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-2 leading-relaxed">Щоденник читання та простір збережених заміток</p>
         </li>
 
-        <li class="flip-card">
-          <div class="flip-card__inner" tabindex="0" role="button" aria-pressed="false" aria-label="Перевернути картку «Мій вішлист»">
-            <!-- Лицьова сторона -->
-            <div class="flip-card__face group relative flex flex-col h-full p-6 bg-white dark:bg-[#18181B] border border-zinc-200 dark:border-[#3F3F46] rounded-2xl shadow-sm dark:shadow-none">
-              <div class="w-12 h-12 rounded-xl bg-zinc-100 dark:bg-[#27272A] border border-zinc-200 dark:border-[#3F3F46] flex items-center justify-center mb-5">
-                <img src="assets/icons/icon-wishlist.svg" onerror="this.onerror=null; this.src='assets/icons/icon-wishlist.png';" alt="" aria-hidden="true" class="w-6 h-6">
-              </div>
-              <h3 class="text-lg font-bold text-zinc-900 dark:text-white">Мій вішлист</h3>
-              <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-2 leading-relaxed">Вішлист бажаного та полички у моєму просторі</p>
-            </div>
-            <!-- Зворотна сторона: велика іконка -->
-            <div class="flip-card__face flip-card__back bg-white dark:bg-[#18181B] border border-indigo-500/60 rounded-2xl shadow-xl shadow-indigo-500/10">
-              <div class="w-28 h-28 rounded-2xl bg-zinc-100 dark:bg-[#27272A] flex items-center justify-center">
-                <img src="assets/icons/icon-wishlist.svg" onerror="this.onerror=null; this.src='assets/icons/icon-wishlist.png';" alt="" aria-hidden="true" class="w-20 h-20 object-contain">
-              </div>
-            </div>
+        <li class="feature-card relative flex flex-col h-full p-6 bg-white dark:bg-[#18181B] border border-zinc-200 dark:border-[#3F3F46] rounded-2xl shadow-sm dark:shadow-none transition-all duration-300 motion-safe:hover:-translate-y-1 hover:border-indigo-500 hover:shadow-lg">
+          <div class="w-12 h-12 rounded-xl bg-zinc-100 dark:bg-[#27272A] border border-zinc-200 dark:border-[#3F3F46] flex items-center justify-center mb-5">
+            <img src="assets/icons/icon-wishlist.svg" onerror="this.onerror=null; this.src='assets/icons/icon-wishlist.png';" alt="" aria-hidden="true" loading="lazy" decoding="async" width="24" height="24" class="w-6 h-6">
           </div>
+          <h3 class="text-lg font-bold text-zinc-900 dark:text-white">Мій вішлист</h3>
+          <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-2 leading-relaxed">Вішлист бажаного та полички у моєму просторі</p>
         </li>
       </ul>
     </section>
@@ -541,8 +499,11 @@
 
         </div>
         <div class="swiper-pagination"></div>
-        <div class="swiper-button-prev" aria-label="Попередні книги"></div>
-        <div class="swiper-button-next" aria-label="Наступні книги"></div>
+        <div class="swiper-button-prev" role="button"
+     tabindex="0" aria-label="Попередні книги"></div>
+
+<div class="swiper-button-next" role="button"
+     tabindex="0" aria-label="Наступні книги"></div>
       </div>
     </section>
 
@@ -643,8 +604,11 @@
 
         </div>
         <div class="swiper-pagination"></div>
-        <div class="swiper-button-prev" aria-label="Попередній відгук"></div>
-        <div class="swiper-button-next" aria-label="Наступний відгук"></div>
+        <div class="swiper-button-prev" role="button"
+     tabindex="0" aria-label="Попередній відгук"></div>
+
+<div class="swiper-button-next" role="button"
+     tabindex="0" aria-label="Наступний відгук"></div>
       </div>
     </section>
 
@@ -781,7 +745,7 @@
           <span class="font-display">BookDrop<span class="text-indigo-600 dark:text-indigo-500">.</span></span>
         </a>
         <p class="footer-tagline text-xs text-zinc-600 dark:text-zinc-400">Хороші історії знаходять тебе. У правильний момент.</p>
-        <small class="copyright text-zinc-500 text-xs">© 2026 BookDrop.</small>
+       <small class="copyright text-zinc-600 dark:text-zinc-400 text-xs">© BookDrop.</small>
       </div>
 
       <nav class="footer-nav" aria-label="Навігація у підвалі">

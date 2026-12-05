@@ -292,25 +292,6 @@ document.addEventListener('DOMContentLoaded', () => {
         revealBooksSection();
     }
 
-    /* ---------- Flip-картки в секції переваг: тап / клавіатура ---------- */
-    document.querySelectorAll('.flip-card').forEach((card) => {
-        const inner = card.querySelector('.flip-card__inner');
-        if (!inner) return;
-        const canHover = window.matchMedia('(hover: hover)').matches;
-        const toggle = () => {
-            const flipped = card.classList.toggle('is-flipped');
-            inner.setAttribute('aria-pressed', String(flipped));
-        };
-        // На пристроях із наведенням картка перевертається через CSS :hover, тап потрібен лише на тачскрінах
-        inner.addEventListener('click', () => { if (!canHover) toggle(); });
-        inner.addEventListener('keydown', (event) => {
-            if (event.key === 'Enter' || event.key === ' ') {
-                event.preventDefault();
-                toggle();
-            }
-        });
-    });
-
     /* ---------- Ініціалізація ---------- */
     Object.values(chipGroups).forEach(initChipGroup);
 
@@ -335,4 +316,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
     loadBooks();
     updateWishlistBadge();
+});
+// Відкладене завантаження фонового відео
+window.addEventListener('load', function () {
+    const video = document.getElementById('hero-video');
+
+    if (!video) return;
+
+    const source = video.querySelector('source[data-src]');
+
+    if (!source) return;
+
+    setTimeout(function () {
+        source.src = source.dataset.src;
+        video.load();
+
+        video.play().catch(function (error) {
+            console.log('Відео не запустилося:', error);
+        });
+    }, 1500);
 });

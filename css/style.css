@@ -778,46 +778,6 @@ html, body {
   outline-offset: 3px;
 }
 
-/* Flip-картки в секції переваг */
-.flip-card {
-  perspective: 1000px;
-  height: 100%;
-  transition: transform 0.3s ease;
-}
-.flip-card:hover { transform: translateY(-0.375rem); }
-
-.flip-card__inner {
-  position: relative;
-  height: 100%;
-  transform-style: preserve-3d;
-  transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
-  cursor: pointer;
-  border-radius: 1rem;
-  outline: none;
-}
-.flip-card__inner:focus-visible { box-shadow: 0 0 0 2px #6366f1; }
-
-.flip-card__face {
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-}
-.flip-card__back {
-  position: absolute;
-  inset: 0;
-  transform: rotateY(180deg);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.flip-card.is-flipped .flip-card__inner { transform: rotateY(180deg); }
-@media (hover: hover) {
-  .flip-card:hover .flip-card__inner { transform: rotateY(180deg); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .flip-card, .flip-card__inner { transition: none; }
-}
-
 /* ==========================================================================
    8. ПЛАГІНИ (ЛР №10): Typed.js, Swiper, Fancybox
    ========================================================================== */
@@ -1014,4 +974,37 @@ html, body {
 @media (prefers-reduced-motion: reduce) {
   .book-card, .book-cover img { transition: none; }
   .book-card:hover, .book-cover:hover img { transform: none; }
+}
+/* Оптимізація стабільності макета */
+.hero-section {
+    min-height: 540px;
+}
+
+#hero-title {
+    min-height: 3em;
+}
+
+@media (max-width: 640px) {
+    .hero-section {
+        min-height: 540px;
+    }
+
+    #hero-title {
+        min-height: 4em;
+    }
+}
+/* Покращення доступності пагінації Swiper */
+.swiper-pagination-bullet {
+    position: relative;
+    margin: 0 8px !important;
+}
+
+.swiper-pagination-bullet::before {
+    content: "";
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
 }
