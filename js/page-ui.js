@@ -52,14 +52,10 @@
       return;
     }
 
-    const icon = document.getElementById("mobile-menu-icon");
     const setOpen = (open) => {
       menu.classList.toggle("hidden", !open);
       button.setAttribute("aria-expanded", String(open));
       button.setAttribute("aria-label", open ? "Закрити головне меню" : "Відкрити головне меню");
-      if (icon) {
-        icon.className = open ? "fa-solid fa-xmark text-lg" : "fa-solid fa-bars text-lg";
-      }
     };
 
     button.addEventListener("click", () => {
@@ -80,7 +76,7 @@
     });
 
     window.addEventListener("resize", () => {
-      if (window.innerWidth >= 768 && button.getAttribute("aria-expanded") === "true") {
+      if (getComputedStyle(button).display === "none" && button.getAttribute("aria-expanded") === "true") {
         setOpen(false);
       }
     });

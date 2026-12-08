@@ -149,6 +149,22 @@ applyCovers();
     return stored && typeof stored === "object" && !Array.isArray(stored) ? stored : memory.progress;
   }
 
+  function getReadingStats() {
+    const progress = getProgress();
+    const finishedBooks = [];
+    const readingBooks = [];
+    let pagesRead = 0;
+    for (const book of books) {
+      const entry = progress[book.id];
+      const read = Number(entry?.readPages);
+      if (!Number.isFinite(read) || read <= 0) continue;
+      const total = Number(entry?.totalPages ?? book.totalPages);
+      pagesRead += read;
+      (Number.isFinite(total) && total > 0 && read >= total ? finishedBooks : readingBooks).push(book);
+    }
+    return { finishedBooks, readingBooks, pagesRead };
+  }
+
   function emit(name, detail) {
     window.dispatchEvent(new CustomEvent(name, { detail }));
   }
@@ -254,6 +270,7 @@ applyCovers();
     isInWishlist,
     toggleWishlist,
     getProgress,
+    getReadingStats,
     saveProgress,
     updateBadge,
     syncButtons,

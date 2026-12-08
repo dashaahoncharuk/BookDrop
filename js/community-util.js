@@ -125,26 +125,13 @@
 
   /* ---- Статистика для бейджів і картки року ---- */
   function getStats() {
-    const progress = Store.getProgress();
-    let started = 0, finished = 0, pagesRead = 0;
-    const genres = new Set();
-    const finishedBooks = [], startedBooks = [];
-    Store.books.forEach((book) => {
-      const entry = progress[book.id];
-      const readPages = Number(entry?.readPages);
-      if (!Number.isFinite(readPages) || readPages <= 0) return;
-      const total = entry?.totalPages ?? book.totalPages;
-      started += 1;
-      pagesRead += readPages;
-      genres.add(book.category);
-      startedBooks.push(book);
-      if (total && readPages >= total) { finished += 1; finishedBooks.push(book); }
-    });
+    const { finishedBooks, readingBooks, pagesRead } = Store.getReadingStats();
+    const genres = new Set([...finishedBooks, ...readingBooks].map((book) => book.category));
     const posts = read(KEYS.posts, []);
     const streak = streakInfo();
     return {
       saved: Store.getWishlist().size,
-      started, finished, pagesRead, finishedBooks, startedBooks,
+      finished: finishedBooks.length, pagesRead, finishedBooks, readingBooks,
       genres: genres.size,
       posts: Array.isArray(posts) ? posts.length : 0,
       clubs: (read(KEYS.clubs, []) || []).length,

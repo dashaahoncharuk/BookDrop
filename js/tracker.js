@@ -249,31 +249,18 @@
     return item;
   }
 
-  function collectStats() {
-    const progress = window.BookDrop.getProgress();
-    const books = getWishlistBooks();
-    let started = 0;
-    let finished = 0;
-    let pagesRead = 0;
-
-    books.forEach((book) => {
-      const entry = progress[book.id];
-      const readPages = Number(entry?.readPages);
-      const totalPages = entry?.totalPages ?? book.totalPages;
-      if (Number.isFinite(readPages) && readPages > 0) {
-        started += 1;
-        pagesRead += readPages;
-        if (totalPages && readPages >= totalPages) {
-          finished += 1;
-        }
-      }
-    });
-
-    return { books, started, finished, pagesRead };
+  function getJournalBooks(progress) {
+    const wishlist = window.BookDrop.getWishlist();
+    return window.BookDrop.books.filter((book) => wishlist.has(String(book.id)) || Object.hasOwn(progress, book.id));
   }
 
   function renderStats() {
-    const { books, started, finished, pagesRead } = collectStats();
+    const books = getWishlistBooks();
+    const { finishedBooks, readingBooks, pagesRead } = window.BookDrop.getReadingStats();
+    const reading = readingBooks.length;
+    const finished = finishedBooks.length;
+    const started = reading + finished;
+    const journalSize = getJournalBooks(window.BookDrop.getProgress()).length;
 
     if (statsList) {
       statsList.replaceChildren(
@@ -282,12 +269,11 @@
           value: books.length,
           label: "книг у вішлисті",
           href: "#wishlist",
-          extra: [createElement("b", "", String(started)), document.createTextNode(" у процесі читання")],
         }),
         createStatCard({
           icon: "fa-solid fa-book-open",
-          value: started,
-          label: "розпочато",
+          value: reading,
+          label: "у процесі читання",
           href: "#journal",
           extra: [createElement("b", "", formatNumber(pagesRead)), document.createTextNode(` ${getPageNoun(pagesRead, "genitive")} прочитано`)],
         }),
@@ -296,7 +282,7 @@
           value: finished,
           label: "прочитано",
           href: "#journal",
-          extra: [document.createTextNode(`із ${getBookCountLabel(books.length)} у вішлисті`)],
+          extra: [document.createTextNode("Завершені книги у щоденнику")],
         }),
         createStatCard({
           icon: "fa-solid fa-file-lines",
@@ -309,10 +295,10 @@
     }
 
     if (journalCount) {
-      journalCount.textContent = getBookCountLabel(books.length);
+      journalCount.textContent = getBookCountLabel(journalSize);
     }
     if (journalPill) {
-      journalPill.textContent = String(books.length);
+      journalPill.textContent = String(journalSize);
     }
     if (wishPill) {
       wishPill.textContent = String(books.length);
@@ -483,7 +469,7 @@
     const progress = window.BookDrop.getProgress();
     const fragment = document.createDocumentFragment();
 
-    getWishlistBooks().forEach((book) => {
+    getJournalBooks(progress).forEach((book) => {
       fragment.append(createJournalRow(book, progress[book.id]));
     });
 
@@ -762,7 +748,9 @@
     const bookId = event.detail?.bookId;
     const booksToUpdate = bookId
       ? [window.BookDrop.bookById(bookId)].filter(Boolean)
-      : getWishlistBooks();
+      : getJournalBooks(progressEntries);
+
+    if (journalList && booksToUpdate.some((book) => !journalList.querySelector(`[data-book-id="${book.id}"]`))) renderJournal();
 
     booksToUpdate.forEach((book) => {
       const row = journalList?.querySelector(`[data-book-id="${book.id}"]`);

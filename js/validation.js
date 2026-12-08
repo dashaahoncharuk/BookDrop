@@ -391,7 +391,7 @@ document.addEventListener('DOMContentLoaded', () => {
     submitBtn.disabled = state;
     submitBtn.setAttribute('aria-busy', String(state));
     spinner.classList.toggle('hidden', !state);
-    btnText.textContent = state ? 'Надсилаємо…' : 'Надіслати дроп';
+    btnText.textContent = state ? 'Надсилаємо…' : 'Запропонувати книгу';
     // Поки йде надсилання, поля заблоковані для редагування
     if ('inert' in form) form.inert = state;
   }

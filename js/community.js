@@ -107,15 +107,15 @@
         const img = el("img"); img.src = book.cover; img.alt = ""; img.loading = "lazy";
         const info = el("div");
         const link = el("a", "", book.title); link.href = book.detailHref;
-        info.append(el("p", "club-reading-label", "Читаємо зараз"), link);
+        info.append(el("p", "club-reading-label", "Книга клубу"), link);
         reading.append(img, info);
         article.append(reading);
       }
 
       const footer = el("footer", "club-footer");
       const members = club.members + (on ? 1 : 0);
-      footer.append(el("span", "club-members", `${members} ${plural(members, "учасник", "учасники", "учасників")}`));
-      const btn = el("button", "club-join", on ? "Ви в клубі" : "Приєднатися");
+      footer.append(el("span", "club-members", `Демо · ${members} ${plural(members, "учасник", "учасники", "учасників")}`));
+      const btn = el("button", "club-join", on ? "Ти в клубі" : "Приєднатися");
       btn.type = "button";
       btn.dataset.clubId = club.id;
       btn.setAttribute("aria-pressed", String(on));

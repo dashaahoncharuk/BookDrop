@@ -78,7 +78,7 @@
       const more = el("a", "btn btn-primary", "Про книгу"); more.href = book.detailHref;
       const actions = el("div", "details-actions"); actions.append(more, wish);
       info.append(
-        el("span", "details-genre", `${CATEGORY_LABELS[book.category] || book.genre} · ${book.genre}`),
+        el("span", "details-genre", book.genre || CATEGORY_LABELS[book.category] || "Жанр не вказано"),
         title, el("p", "details-author", book.author), el("p", "week-desc", book.description),
         el("p", "week-meta", `${book.pages} сторінок · напруга ${book.tension}/10`), actions,
       );
@@ -292,7 +292,7 @@
       ctx.fillStyle = "#D4D4D8"; ctx.font = font(500, 30); ctx.fillText(label, x + 32, y + 150);
     });
 
-    const shelf = [...s.finishedBooks, ...s.startedBooks, ...Store.books.filter((b) => Store.isInWishlist(b.id))]
+    const shelf = [...s.finishedBooks, ...s.readingBooks, ...Store.books.filter((b) => Store.isInWishlist(b.id))]
       .filter((b, i, arr) => arr.findIndex((x) => x.id === b.id) === i).slice(0, 4);
     ctx.fillStyle = "#A1A1AA"; ctx.font = font(600, 30);
     ctx.fillText(shelf.length ? "МОЯ ПОЛИЦЯ" : "ДОДАЙ КНИГИ — І ТУТ З’ЯВЛЯТЬСЯ ОБКЛАДИНКИ", 80, 990);
