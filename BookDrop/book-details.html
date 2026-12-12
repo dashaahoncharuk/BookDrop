@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="uk" class="dark scroll-smooth" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Картка книги BookDrop: опис, настрій, напруга й сторінки.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:site_name" content="BookDrop.">
+  <meta property="og:title" content="Деталі книги — BookDrop.">
+  <meta property="og:description" content="Картка книги BookDrop: опис, настрій, напруга й сторінки.">
+  <title>Деталі книги — BookDrop.</title>
+
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+ <link rel="stylesheet" href="css/tailwind.min.css">
+  
+
+  <!-- Тема до завантаження DOM, щоб уникнути мерехтіння -->
+  <script>
+    (() => {
+      try {
+        const savedTheme = localStorage.getItem('bookdrop-theme') || localStorage.getItem('theme');
+        if (savedTheme === 'light') {
+          document.documentElement.classList.remove('dark');
+          document.documentElement.setAttribute('data-theme', 'light');
+        } else {
+          document.documentElement.classList.add('dark');
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script src="js/books.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/page-ui.js" defer></script>
+  <script src="js/book-details.js" defer></script>
+</head>
+<body class="bg-zinc-50 text-zinc-900 dark:bg-[#121212] dark:text-[#F9FAFB] font-sans antialiased transition-colors duration-300 selection:bg-indigo-600 selection:text-white">
+
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-indigo-600 focus:text-white focus:rounded-lg focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-indigo-300">
+    Перейти до основного вмісту
+  </a>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="index.html" class="logo site-header-logo" aria-label="BookDrop. — на головну сторінку">
+        <svg class="logo-b-icon w-7 h-6" viewBox="0 0 28 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M2 5h16c1.1 0 2 .9 2 2s-.9 2-2 2H2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M5 7h10" stroke="#6366F1" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M2 11h18c1.1 0 2 .9 2 2s-.9 2-2 2H2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M5 13h12" stroke="#6366F1" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M2 17h16c1.1 0 2 .9 2 2s-.9 2-2 2H2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M5 19h10" stroke="#6366F1" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span class="logo-text">ookDrop<span class="logo-dot">.</span></span>
+      </a>
+      <nav class="site-desktop-nav" aria-label="Головна навігація">
+        <ul class="site-nav-list">
+          <li><a href="index.html">Головна</a></li>
+          <li><a href="universe.html">Книжковий всесвіт</a></li>
+          <li><a href="tracker.html">Мій простір</a></li>
+          <li><a href="community.html">Спільнота</a></li>
+          <li><a href="about.html">Про нас</a></li>
+        </ul>
+      </nav>
+      <div class="site-header-actions">
+        <button type="button" data-theme-toggle class="btn-theme site-header-control" aria-label="Перемкнути тему сайту">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/></svg>
+        </button>
+        <a href="tracker.html#wishlist" class="wishlist-badge site-header-control" aria-label="Перейти у вішлист">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 9.1c0 3.5-5.3 7.6-8.8 10-3.5-2.4-8.8-6.5-8.8-10a4.6 4.6 0 0 1 8.8-1.9 4.6 4.6 0 0 1 8.8 1.9Z"/></svg>
+          <span class="wishlist-count" aria-hidden="true">0</span>
+        </a>
+        <a href="index.html#matcher" class="site-header-cta">Підібрати книгу</a>
+        <button type="button" id="mobile-menu-btn" class="btn-theme site-header-control" aria-label="Відкрити головне меню" aria-expanded="false" aria-controls="mobile-menu">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="site-menu-open" d="M4 6h16M4 12h16M4 18h16"/><path class="site-menu-close" d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-menu" class="site-mobile-nav hidden" aria-label="Мобільна навігація">
+      <ul class="site-nav-list">
+        <li><a href="index.html">Головна</a></li>
+        <li><a href="universe.html">Книжковий всесвіт</a></li>
+        <li><a href="tracker.html">Мій простір</a></li>
+        <li><a href="community.html">Спільнота</a></li>
+        <li><a href="about.html">Про нас</a></li>
+      </ul>
+      <a href="index.html#matcher" class="site-header-cta">Підібрати книгу</a>
+    </nav>
+  </header>
+
+  <main id="main-content" class="page-main" tabindex="-1">
+    <a href="index.html#books" class="back-link"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> До добірки</a>
+    <div data-details-root aria-live="polite"></div>
+    <section class="related" data-related hidden aria-labelledby="related-title">
+      <h2 id="related-title" class="related-title">Схожі книги</h2>
+      <ul class="books-grid" data-related-list></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer bg-zinc-100 dark:bg-[#18181B] border-t border-zinc-200 dark:border-[#3F3F46] py-12 text-sm text-zinc-600 dark:text-zinc-400 transition-colors duration-300">
+    <div class="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 footer-container flex flex-col md:flex-row justify-between gap-8">
+      <div class="footer-brand max-w-xs space-y-2">
+        <a href="index.html" class="logo flex items-center gap-1.5 text-zinc-900 dark:text-white font-bold text-xl">
+          <span class="font-display">BookDrop<span class="text-indigo-600 dark:text-indigo-500">.</span></span>
+        </a>
+        <p class="footer-tagline text-xs text-zinc-600 dark:text-zinc-400">Хороші історії знаходять тебе. У правильний момент.</p>
+        <small class="copyright text-zinc-500 text-xs">© 2026 BookDrop.</small>
+      </div>
+
+      <nav class="footer-nav" aria-label="Навігація у підвалі">
+        <ul class="flex flex-col space-y-2.5 text-sm font-medium">
+          <li>
+            <a href="index.html" class="group inline-flex items-center gap-1.5 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-all duration-200 hover:translate-x-1.5 py-1" aria-current="page">
+              <span class="group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">Головна</span>
+              <i class="fa-solid fa-arrow-right text-[11px] text-indigo-600 dark:text-indigo-400 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200" aria-hidden="true"></i>
+            </a>
+          </li>
+          <li>
+            <a href="about.html" class="group inline-flex items-center gap-1.5 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-all duration-200 hover:translate-x-1.5 py-1">
+              <span class="group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">Про нас</span>
+              <i class="fa-solid fa-arrow-right text-[11px] text-indigo-600 dark:text-indigo-400 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200" aria-hidden="true"></i>
+            </a>
+          </li>
+          <li>
+            <a href="tracker.html" class="group inline-flex items-center gap-1.5 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-all duration-200 hover:translate-x-1.5 py-1">
+              <span class="group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">Мій простір</span>
+              <i class="fa-solid fa-arrow-right text-[11px] text-indigo-600 dark:text-indigo-400 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200" aria-hidden="true"></i>
+            </a>
+          </li>
+          <li>
+            <a href="community.html" class="group inline-flex items-center gap-1.5 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-all duration-200 hover:translate-x-1.5 py-1">
+              <span class="group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">Спільнота</span>
+              <i class="fa-solid fa-arrow-right text-[11px] text-indigo-600 dark:text-indigo-400 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200" aria-hidden="true"></i>
+            </a>
+          </li>
+          <li><a href="universe.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Книжковий всесвіт</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-social">
+        <ul class="footer-links">
+          <li>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="link-accent inline-flex items-center gap-1.5 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors" aria-label="Instagram">
+              <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+              <span lang="en">Instagram</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-xs" aria-hidden="true"></i>
+            </a>
+          </li>
+          <li><a href="community.html" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Контакти</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-privacy">
+        <div class="privacy-box p-3.5 rounded-xl border border-zinc-300 dark:border-[#3F3F46] bg-white dark:bg-[#27272A]/70 flex items-start gap-3 transition-colors">
+          <i class="fa-solid fa-circle-info text-indigo-500 text-sm mt-0.5" aria-hidden="true"></i>
+          <div>
+            <p class="font-medium text-zinc-900 dark:text-white text-xs">Дані зберігаються локально у твоєму браузері</p>
+            <p class="text-zinc-500 dark:text-zinc-400 text-[11px]">Без реєстрації та трекінгу (localStorage)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

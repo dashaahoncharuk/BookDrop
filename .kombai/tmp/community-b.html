@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html><head>
+  <meta charset="utf-8">
+  <meta name="kombai-design-canvas" content="true">
+  
+  
+  
+  
+  
+  
+  <style>html, body { margin: 0; padding: 0; } #root { display: contents; }</style>
+</head><body>
+  <div id="root"><style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css');
+
+:root{
+  color-scheme: dark;
+  --bg:#121212; --surface:#18181B; --raised:#27272A;
+  --border:#3F3F46; --border-subtle:#27272A;
+  --text:#F9FAFB; --text-secondary:#D4D4D8; --muted:#A1A1AA;
+  --accent:#818CF8; --accent-strong:#4F46E5; --accent-violet:#6366F1;
+  --mint:#34D399; --mint-bg:rgba(52,211,153,.12); --amber:#F59E0B;
+  --track:#27272A; --panel-shadow:none; --ease:cubic-bezier(.4,0,.2,1);
+}
+:root[data-theme="light"]{
+  color-scheme: light;
+  --bg:#F9FAFB; --surface:#FFFFFF; --raised:#F3F4F6;
+  --border:#D4D4D8; --border-subtle:#E4E4E7;
+  --text:#18181B; --text-secondary:#52525B; --muted:#52525B;
+  --accent:#4F46E5; --accent-strong:#4F46E5; --accent-violet:#6366F1;
+  --mint:#047857; --mint-bg:#ECFDF5; --amber:#B45309;
+  --track:#E4E4E7; --panel-shadow:0 1px 2px rgba(24,24,27,.05);
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;transition:background-color .25s var(--ease),color .25s var(--ease)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:'Raleway',system-ui,sans-serif}
+ul{list-style:none;margin:0;padding:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid #6366F1;outline-offset:3px}
+
+.site-header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.site-header__inner{max-width:1280px;margin:0 auto;padding:0 32px;height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:2px;color:var(--text)}
+.logo svg{width:28px;height:24px;flex-shrink:0}
+.logo-text{font-family:'Raleway',sans-serif;font-size:20px;font-weight:700;letter-spacing:-.5px}
+.logo-dot{color:var(--accent-violet)}
+.main-nav ul{display:flex;align-items:center;gap:26px;font-size:15px;font-weight:500}
+.nav-link{display:inline-flex;align-items:center;height:72px;color:var(--muted);border-bottom:2px solid transparent;transition:color .2s var(--ease),border-color .2s var(--ease)}
+.nav-link:hover{color:var(--text)}
+.nav-link.is-active{color:var(--text);border-bottom-color:var(--accent-violet)}
+.header-actions{display:flex;align-items:center;gap:10px}
+.icon-btn{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--border);border-radius:8px;background:var(--raised);color:var(--text)}
+.icon-btn:hover{border-color:var(--accent)}
+.wishlist-badge{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 12px;border:1px solid var(--border);border-radius:8px;background:var(--raised)}
+.wishlist-badge i{color:var(--accent-violet);font-size:14px}
+.wishlist-count{font-size:12px;font-weight:600;line-height:1;padding:3px 7px;border-radius:999px;background:var(--accent-strong);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:8px;font-size:14px;font-weight:600;transition:background-color .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease)}
+.btn-primary{background:var(--accent-strong);color:#fff}
+.btn-primary:hover{background:#4338CA}
+.btn-outline{border:1px solid var(--border);background:var(--raised);color:var(--text)}
+.btn-outline:hover{border-color:var(--accent-violet)}
+.btn-sm{height:34px;padding:0 12px;font-size:12px;border-radius:7px}
+
+.page{max-width:1280px;margin:0 auto;padding:44px 32px 72px}
+
+/* Hero: одна широка поверхня з текстом і полицею */
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,0.75fr);gap:40px;align-items:center;padding:28px 30px;border:1px solid var(--border);border-radius:24px;background:var(--surface);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(760px 320px at 88% 10%, rgba(99,102,241,.16), transparent 70%);pointer-events:none}
+.hero-copy{position:relative;z-index:1}
+.hero-title{font-size:clamp(32px,4vw,44px);font-weight:700;letter-spacing:-1.4px;line-height:1.1}
+.hero-lede{margin-top:12px;max-width:520px;color:var(--muted);font-size:15px;line-height:1.6}
+.hero-stats{display:flex;align-items:stretch;margin-top:24px;border-top:1px solid var(--border-subtle);padding-top:16px;flex-wrap:wrap}
+.hero-stat{padding-right:26px;margin-right:26px;border-right:1px solid var(--border-subtle)}
+.hero-stat:last-child{border-right:0;margin-right:0;padding-right:0}
+.hero-stat strong{display:block;font-family:'Raleway',sans-serif;font-size:26px;font-weight:700;letter-spacing:-.6px;color:var(--accent);line-height:1.1;font-variant-numeric:tabular-nums}
+.hero-stat span{font-size:12px;color:var(--muted)}
+.hero-stats-note{font-size:11px;color:var(--muted);margin-top:12px;display:flex;align-items:center;gap:6px}
+.hero-shelf{position:relative;z-index:1;display:flex;justify-content:center;align-items:center;min-height:250px}
+.hero-shelf img{width:120px;aspect-ratio:2/3;object-fit:cover;border-radius:8px;box-shadow:0 18px 36px -14px rgba(0,0,0,.85);transition:transform .35s var(--ease)}
+.hero-shelf img:nth-child(1){transform:rotate(-8deg) translateX(26px) translateY(10px)}
+.hero-shelf img:nth-child(2){transform:rotate(-1deg) translateY(-8px);z-index:2}
+.hero-shelf img:nth-child(3){transform:rotate(7deg) translateX(-26px) translateY(12px)}
+.hero-shelf:hover img:nth-child(1){transform:rotate(-11deg) translateX(14px) translateY(4px)}
+.hero-shelf:hover img:nth-child(2){transform:rotate(0) translateY(-14px)}
+.hero-shelf:hover img:nth-child(3){transform:rotate(10deg) translateX(-14px) translateY(6px)}
+
+/* Sticky pills */
+.pills{position:sticky;top:72px;z-index:30;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:24px -32px 0;padding:10px 32px;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border-subtle)}
+.pill{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border:1px solid var(--border);border-radius:999px;background:var(--surface);font-size:13px;font-weight:600;color:var(--text-secondary);transition:background-color .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),transform .2s var(--ease)}
+.pill i{font-size:12px;color:var(--muted)}
+.pill:hover{border-color:var(--accent-violet);color:var(--text);transform:translateY(-1px)}
+.pill.is-active{background:var(--accent-strong);border-color:var(--accent-strong);color:#fff}
+.pill.is-active i{color:#fff}
+.pill-extra{margin-left:auto}
+
+/* Sections */
+.section{padding-top:44px;scroll-margin-top:132px}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:16px;flex-wrap:wrap}
+.section-title{font-family:'Raleway',sans-serif;font-size:25px;font-weight:700;letter-spacing:-.6px}
+.section-note{font-size:13px;color:var(--muted);margin-top:4px}
+.panel{border:1px solid var(--border);border-radius:16px;background:var(--surface);box-shadow:var(--panel-shadow)}
+
+/* Today */
+.today{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px}
+.week{display:grid;grid-template-columns:128px minmax(0,1fr);gap:22px;padding:20px}
+.week-cover{overflow:hidden;border-radius:9px;box-shadow:0 14px 30px -20px rgba(0,0,0,.9)}
+.week-cover img{width:100%;aspect-ratio:2/3;object-fit:cover;transition:transform .4s var(--ease)}
+.week:hover .week-cover img{transform:scale(1.03)}
+.week-label{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.week-title{font-family:'Raleway',sans-serif;font-size:24px;font-weight:700;letter-spacing:-.6px;margin-top:5px}
+.week-author{font-size:13px;color:var(--muted);margin-top:2px}
+.week-text{font-size:13px;color:var(--text-secondary);line-height:1.6;margin-top:10px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.week-badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.chip-mini{font-size:11px;padding:4px 9px;border:1px solid var(--border);border-radius:999px;background:var(--raised);color:var(--text-secondary)}
+.week-actions{display:flex;gap:8px;margin-top:16px}
+.side{display:grid;gap:20px;align-content:start}
+.tip{padding:18px 20px}
+.tip-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:9px;background:var(--raised);color:var(--accent);margin-bottom:10px}
+.tip-title{font-size:15px;font-weight:700;margin-bottom:6px}
+.tip-text{font-size:13px;line-height:1.6;color:var(--text-secondary)}
+.next{padding:16px 18px;display:flex;align-items:center;gap:14px}
+.next-date{width:46px;height:50px;display:grid;place-items:center;border-radius:9px;background:var(--raised);text-align:center;line-height:1}
+.next-date span{font-size:10px;text-transform:uppercase;color:var(--muted)}
+.next-date strong{font-size:18px;color:var(--accent);font-family:'Raleway',sans-serif;margin-top:2px}
+.next-name{font-size:13px;font-weight:600}
+.next-meta{font-size:11px;color:var(--muted);margin-top:2px}
+
+/* Clubs */
+.clubs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.vote4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media (max-width:1080px){.vote4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.vote4{grid-template-columns:minmax(0,1fr)}}
+.club{padding:18px;display:flex;flex-direction:column;transition:transform .25s var(--ease),border-color .25s var(--ease)}
+.club:hover{transform:translateY(-3px);border-color:var(--accent-violet)}
+.club-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:9px;background:var(--raised);color:var(--accent);margin-bottom:10px}
+.club-name{font-size:16px;font-weight:700}
+.club-desc{font-size:12px;color:var(--muted);line-height:1.55;margin-top:5px}
+.club-book{display:flex;align-items:center;gap:10px;margin-top:14px;padding:9px;border:1px solid var(--border);border-radius:9px;background:var(--bg)}
+.club-book img{width:30px;aspect-ratio:2/3;border-radius:3px;object-fit:cover}
+.club-book-label{font-size:9px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.club-book-title{font-size:12px;font-weight:600}
+.club-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+.club-members{font-size:11px;color:var(--muted)}
+.club-join{height:32px;padding:0 12px;border:1px solid var(--border);border-radius:7px;background:var(--raised);font-size:12px;font-weight:600}
+.club-join:hover{border-color:var(--accent-violet)}
+.club-join[aria-pressed="true"]{background:var(--accent-strong);border-color:var(--accent-strong);color:#fff}
+.meetings{display:grid;gap:10px;margin-top:16px}
+.meeting{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 16px}
+.meeting .next-date{width:42px;height:46px}
+
+/* Progress */
+.progress{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.streak{padding:18px}
+.streak-top{display:flex;align-items:center;gap:12px}
+.streak-flame{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--raised);color:var(--amber);font-size:18px}
+.streak-num{font-family:'Raleway',sans-serif;font-size:30px;font-weight:700;line-height:1;letter-spacing:-.8px}
+.streak-cap{font-size:11px;color:var(--muted);margin-top:2px}
+.dots{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:14px}
+.dot{display:grid;gap:5px;justify-items:center}
+.dot span{width:100%;max-width:28px;aspect-ratio:1;border:2px solid var(--border);border-radius:50%;display:grid;place-items:center;font-size:9px;color:transparent;background:transparent}
+.dot.is-on span{background:var(--amber);border-color:var(--amber);color:#1c1917}
+.dot.is-today span{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--accent-violet)}
+.dot em{font-size:10px;color:var(--muted);font-style:normal}
+
+.timer{padding:18px;text-align:center}
+.timer-ring{position:relative;width:132px;height:132px;margin:6px auto 12px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent-violet) calc(var(--p,0) * 1%),var(--track) 0)}
+.timer-ring::before{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--surface)}
+.timer-value{position:relative;font-family:'Raleway',sans-serif;font-size:27px;font-weight:700;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.presets{display:flex;justify-content:center;gap:6px;margin-bottom:10px}
+.preset{min-width:42px;height:28px;padding:0 10px;border:1px solid var(--border);border-radius:999px;background:var(--raised);font-size:11px;font-weight:600}
+.preset[aria-pressed="true"]{background:var(--accent-strong);border-color:var(--accent-strong);color:#fff}
+.timer-actions{display:flex;align-items:center;justify-content:center;gap:10px}
+
+.challenge{padding:18px;display:flex;flex-direction:column}
+.challenge-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.challenge-num{font-family:'Raleway',sans-serif;font-size:28px;font-weight:700;color:var(--accent);line-height:1;letter-spacing:-.8px}
+.challenge-text{font-size:12px;color:var(--muted);margin-top:4px}
+.challenge-bar{height:9px;border-radius:999px;background:var(--track);overflow:hidden;margin-top:14px}
+.challenge-fill{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--accent-violet),var(--accent));transition:width .8s var(--ease)}
+.is-in .challenge-fill{width:45%}
+.badges-inline{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:14px}
+.badge-chip{display:inline-flex;align-items:center;gap:6px;font-size:11px;padding:4px 8px;border:1px solid var(--border);border-radius:999px;color:var(--muted)}
+.badge-chip i{color:var(--accent);font-size:10px}
+
+/* Discussion */
+.disc-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters input,.filters select{height:36px;padding:0 11px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);font:inherit;font-size:12px}
+.filters input{width:210px}
+.posts{display:grid;gap:12px}
+.post{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;padding:16px 18px}
+.post-cover img{width:44px;aspect-ratio:2/3;border-radius:4px;object-fit:cover}
+.post-book{font-size:14px;font-weight:600}
+.post-meta{font-size:11px;color:var(--muted);margin-top:2px}
+.post-text{font-size:13px;line-height:1.6;color:var(--text-secondary);margin-top:8px}
+.post-actions{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:11px;color:var(--muted)}
+.like{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 9px;border:1px solid var(--border);border-radius:7px;font-size:11px;font-weight:600}
+.like:hover,.like[aria-pressed="true"]{border-color:var(--accent-violet);color:var(--accent)}
+.rate{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;border:1px solid var(--border);border-radius:999px;font-size:11px;font-weight:600;color:var(--amber)}
+.review{display:grid;gap:10px;margin-top:16px;padding:18px}
+.review h3{font-size:15px;font-weight:700}
+.review .row{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:10px}
+.review input,.review select,.review textarea{width:100%;padding:9px 11px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font:inherit;font-size:13px}
+.review textarea{min-height:76px;resize:vertical}
+
+/* More */
+.more{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px}
+.form{padding:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.form h3{grid-column:1/-1;font-size:17px;font-weight:700}
+.form label{display:grid;gap:5px;font-size:11px;color:var(--muted)}
+.form input{height:38px;padding:0 11px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font:inherit;font-size:13px}
+.form .wide{grid-column:1/-1}
+.form .actions{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.rules{padding:20px}
+.rules h3{font-size:17px;font-weight:700;margin-bottom:12px}
+.rules-list{display:grid;gap:10px}
+.rules-list li{display:flex;gap:9px;font-size:12px;line-height:1.55;color:var(--text-secondary)}
+.rules-list i{color:var(--accent);margin-top:2px;font-size:10px}
+.contact{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;font-size:12px}
+.contact a{display:inline-flex;align-items:center;gap:6px;color:var(--accent);font-weight:600}
+
+.site-footer{margin-top:56px;background:var(--surface);border-top:1px solid var(--border);padding:40px 0 44px;color:var(--muted);font-size:13px}
+.footer-inner{max-width:1280px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;gap:28px}
+.footer-brand .logo{margin-bottom:8px}
+.footer-tagline{font-size:12px;max-width:240px}
+.copyright{display:block;margin-top:10px;font-size:11px}
+.footer-title{font-size:12px;font-weight:600;color:var(--text-secondary);margin-bottom:10px}
+.footer-list{display:grid;gap:8px;font-size:13px}
+.footer-links a{display:inline-flex;align-items:center;gap:6px;color:var(--muted);transition:color .2s var(--ease),transform .2s var(--ease)}
+.footer-links a:hover{color:var(--text);transform:translateX(2px)}
+.privacy-box{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--raised)}
+.privacy-box i{color:var(--accent);margin-top:2px}
+.privacy-box strong{display:block;font-size:12px;color:var(--text);font-weight:600}
+.privacy-box span{font-size:11px}
+
+[hidden]{display:none !important}
+.reveal{opacity:0;transform:translateY(10px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.is-in.reveal{opacity:1;transform:none}
+
+@media (max-width:1080px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:24px}
+  .hero-shelf{justify-content:flex-start;min-height:0}
+  .hero-shelf img{width:92px}
+  .today,.progress,.more{grid-template-columns:minmax(0,1fr)}
+  .clubs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .main-nav ul{gap:18px;font-size:14px}
+  .site-header__inner{padding:0 24px}
+  .page{padding:36px 24px 64px}
+  .pills{margin-inline:-24px;padding:10px 24px}
+}
+@media (max-width:760px){
+  .main-nav{display:none}
+  .hero-stat{padding-right:16px;margin-right:16px}
+  .week{grid-template-columns:104px minmax(0,1fr);gap:16px}
+  .clubs{grid-template-columns:minmax(0,1fr)}
+  .form{grid-template-columns:minmax(0,1fr)}
+  .post{grid-template-columns:36px minmax(0,1fr)}
+  .rate{grid-column:2;justify-self:start}
+  .footer-inner{grid-template-columns:1fr 1fr}
+  .pill-extra{margin-left:0}
+  .review .row{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.001ms !important}
+  .reveal{opacity:1;transform:none}
+  .challenge-fill{transition:none}
+}
+</style>
+<header class="site-header" data-kid="1">
+<div class="site-header__inner" data-kid="1-1">
+<a aria-label="BookDrop. — на головну сторінку" class="logo" data-kid="1-1-1" href="index.html">
+<svg aria-hidden="true" data-kid="1-1-1-1" fill="none" viewbox="0 0 28 24">
+<path d="M2 5h16c1.1 0 2 .9 2 2s-.9 2-2 2H2" stroke="currentColor" stroke-linecap="round" stroke-width="2.2"></path>
+<path d="M5 7h10" stroke="#6366F1" stroke-linecap="round" stroke-width="1.8"></path>
+<path d="M2 11h18c1.1 0 2 .9 2 2s-.9 2-2 2H2" stroke="currentColor" stroke-linecap="round" stroke-width="2.2"></path>
+<path d="M5 13h12" stroke="#6366F1" stroke-linecap="round" stroke-width="1.8"></path>
+<path d="M2 17h16c1.1 0 2 .9 2 2s-.9 2-2 2H2" stroke="currentColor" stroke-linecap="round" stroke-width="2.2"></path>
+<path d="M5 19h10" stroke="#6366F1" stroke-linecap="round" stroke-width="1.8"></path>
+</svg>
+<span class="logo-text" data-kid="1-1-1-2">ookDrop<span class="logo-dot" data-kid="1-1-1-2-1">.</span></span>
+</a>
+<nav aria-label="Головна навігація" class="main-nav" data-kid="1-1-2">
+<ul data-kid="1-1-2-1">
+<li data-kid="1-1-2-1-1"><a class="nav-link" data-kid="1-1-2-1-1-1" href="index.html">Головна</a></li>
+<li data-kid="1-1-2-1-2"><a class="nav-link" data-kid="1-1-2-1-2-1" href="index.html#matcher">Вайб-пошук</a></li>
+<li data-kid="1-1-2-1-3"><a class="nav-link" data-kid="1-1-2-1-3-1" href="index.html#media-hub">Медіа-хаб</a></li>
+<li data-kid="1-1-2-1-4"><a class="nav-link" data-kid="1-1-2-1-4-1" href="about.html">Про нас</a></li>
+<li data-kid="1-1-2-1-5"><a class="nav-link" data-kid="1-1-2-1-5-1" href="tracker.html">Мій простір</a></li>
+<li data-kid="1-1-2-1-6"><a aria-current="page" class="nav-link is-active" data-kid="1-1-2-1-6-1" href="community.html">Спільнота</a></li>
+</ul>
+</nav>
+<div class="header-actions" data-kid="1-1-3">
+<button aria-label="Перемкнути тему сайту" class="icon-btn" data-kid="1-1-3-1" data-theme-toggle="" type="button"><i aria-hidden="true" class="fa-solid fa-circle-half-stroke" data-kid="1-1-3-1-1"></i></button>
+<a aria-label="Перейти у вішлист" class="wishlist-badge" data-kid="1-1-3-2" href="tracker.html#wishlist"><i aria-hidden="true" class="fa-regular fa-heart" data-kid="1-1-3-2-1"></i><span class="wishlist-count" data-kid="1-1-3-2-2">8</span></a>
+<a class="btn btn-primary" data-kid="1-1-3-3" href="index.html#matcher">Підібрати книгу</a>
+<button aria-label="Відкрити головне меню" class="icon-btn" data-kid="1-1-3-4" type="button"><i class="fa-solid fa-bars" data-kid="1-1-3-4-1"></i></button>
+</div>
+</div>
+</header>
+<main class="page" data-kid="2" id="main-content">
+<section aria-labelledby="community-title" class="hero" data-kid="2-1">
+<div class="hero-copy" data-kid="2-1-1">
+<h1 class="hero-title" data-kid="2-1-1-1" id="community-title">Спільнота BookDrop</h1>
+<p class="hero-lede" data-kid="2-1-1-2">Читай разом: збирай досягнення, тримай серію, голосуй за книгу місяця й ділися враженнями без спойлерів. Реєстрація не потрібна.</p>
+<div aria-label="Спільнота в цифрах" class="hero-stats" data-kid="2-1-1-3" role="group">
+<div class="hero-stat" data-kid="2-1-1-3-1"><strong data-count="50" data-kid="2-1-1-3-1-1">50</strong><span data-kid="2-1-1-3-1-2">книг у каталозі</span></div>
+<div class="hero-stat" data-kid="2-1-1-3-2"><strong data-count="3" data-kid="2-1-1-3-2-1">3</strong><span data-kid="2-1-1-3-2-2">клуби</span></div>
+<div class="hero-stat" data-kid="2-1-1-3-3"><strong data-count="128" data-kid="2-1-1-3-3-1">128</strong><span data-kid="2-1-1-3-3-2">відгуків</span></div>
+<div class="hero-stat" data-kid="2-1-1-3-4"><strong data-count="7" data-kid="2-1-1-3-4-1">7</strong><span data-kid="2-1-1-3-4-2">днів серії</span></div>
+</div>
+<p class="hero-stats-note" data-kid="2-1-1-4"><i aria-hidden="true" class="fa-solid fa-circle-info" data-kid="2-1-1-4-1"></i>Дані рахуються з прогресу в «Моєму просторі»</p>
+</div>
+<div aria-label="Обкладинки книг спільноти" class="hero-shelf" data-kid="2-1-2">
+<img alt="Обкладинка «Місто»" data-kid="2-1-2-1" decoding="async" loading="lazy" src="../../BookDrop/assets/covers/misto.webp"/>
+<img alt="Обкладинка «Служниця»" data-kid="2-1-2-2" decoding="async" loading="lazy" src="../../BookDrop/assets/covers/housemaid.webp"/>
+<img alt="Обкладинка «Дюна»" data-kid="2-1-2-3" decoding="async" loading="lazy" src="../../BookDrop/assets/covers/dune.webp"/>
+</div>
+</section>
+<nav aria-label="Розділи спільноти" class="pills" data-kid="2-2">
+<a class="pill is-active" data-kid="2-2-1" data-target="today" href="#today"><i aria-hidden="true" class="fa-solid fa-sun" data-kid="2-2-1-1"></i>Сьогодні</a>
+<a class="pill" data-kid="2-2-2" data-target="clubs" href="#clubs"><i aria-hidden="true" class="fa-solid fa-users" data-kid="2-2-2-1"></i>Клуби</a>
+<a class="pill" data-kid="2-2-3" data-target="progress" href="#progress"><i aria-hidden="true" class="fa-solid fa-chart-simple" data-kid="2-2-3-1"></i>Мій прогрес</a>
+<a class="pill" data-kid="2-2-4" data-target="discussion" href="#discussion"><i aria-hidden="true" class="fa-solid fa-comments" data-kid="2-2-4-1"></i>Обговорення</a>
+<a class="pill" data-kid="2-2-5" data-target="more" href="#more"><i aria-hidden="true" class="fa-solid fa-ellipsis" data-kid="2-2-5-1"></i>Пропозиції й правила</a>
+<a class="pill pill-extra" data-kid="2-2-6" data-target="vote" href="#vote"><i aria-hidden="true" class="fa-solid fa-check-to-slot" data-kid="2-2-6-1"></i>Голосування до 30 листопада</a>
+</nav>
+<section aria-labelledby="today-title" class="section" data-kid="2-3" id="today">
+<div class="section-head" data-kid="2-3-1">
+<div data-kid="2-3-1-1">
+<h2 class="section-title" data-kid="2-3-1-1-1" id="today-title">Сьогодні в спільноті</h2>
+<p class="section-note" data-kid="2-3-1-1-2">Книга тижня змінюється щопонеділка, порада дня — щодоби.</p>
+</div>
+<p class="section-note" data-kid="2-3-1-2">Тиждень 45 · 4–10 листопада</p>
+</div>
+<div class="today" data-kid="2-3-2">
+<article class="panel week" data-kid="2-3-2-1">
+<div class="week-cover" data-kid="2-3-2-1-1"><img alt="Обкладинка «Служниця»" data-kid="2-3-2-1-1-1" decoding="async" loading="lazy" src="../../BookDrop/assets/covers/housemaid.webp"/></div>
+<div data-kid="2-3-2-1-2">
+<p class="week-label" data-kid="2-3-2-1-2-1">Книга тижня</p>
+<h3 class="week-title" data-kid="2-3-2-1-2-2">Служниця</h3>
+<p class="week-author" data-kid="2-3-2-1-2-3">Фріда Мак-Фадден</p>
+<p class="week-text" data-kid="2-3-2-1-2-4">Ідеальна родина з розкішного маєтку приховує темні секрети, які загрожують життю нової служниці.</p>
+<div class="week-badges" data-kid="2-3-2-1-2-5">
+<span class="chip-mini" data-kid="2-3-2-1-2-5-1">Психологічний саспенс</span>
+<span class="chip-mini" data-kid="2-3-2-1-2-5-2">304 стор.</span>
+<span class="chip-mini" data-kid="2-3-2-1-2-5-3">Напруга 10/10</span>
+</div>
+<div class="week-actions" data-kid="2-3-2-1-2-6">
+<a class="btn btn-primary btn-sm" data-kid="2-3-2-1-2-6-1" href="book-details.html">Про книгу <i aria-hidden="true" class="fa-solid fa-arrow-right" data-kid="2-3-2-1-2-6-1-1"></i></a>
+<button class="btn btn-outline btn-sm" data-kid="2-3-2-1-2-6-2" data-save="" type="button"><i aria-hidden="true" class="fa-regular fa-heart" data-kid="2-3-2-1-2-6-2-1"></i>У вішлист</button>
+</div>
+</div>
+</article>
+<div class="side" data-kid="2-3-2-2">
+<aside class="panel tip" data-kid="2-3-2-2-1">
+<div class="tip-icon" data-kid="2-3-2-2-1-1"><i aria-hidden="true" class="fa-solid fa-lightbulb" data-kid="2-3-2-2-1-1-1"></i></div>
+<h3 class="tip-title" data-kid="2-3-2-2-1-2">Порада дня</h3>
+<p class="tip-text" data-kid="2-3-2-2-1-3">Позначай сторінку одразу після сесії: увечері згадати точне число важче, ніж здається.</p>
+</aside>
+<article class="panel next" data-kid="2-3-2-2-2">
+<div class="next-date" data-kid="2-3-2-2-2-1"><span data-kid="2-3-2-2-2-1-1">Сб</span><strong data-kid="2-3-2-2-2-1-2">14</strong></div>
+<div data-kid="2-3-2-2-2-2">
+<p class="next-name" data-kid="2-3-2-2-2-2-1">Нічні детективи · 20:00</p>
+<p class="next-meta" data-kid="2-3-2-2-2-2-2">Обговорюємо «Мовчазну пацієнтку» · онлайн</p>
+</div>
+</article>
+</div>
+</div>
+</section>
+<section aria-labelledby="clubs-title" class="section" data-kid="2-4" id="clubs">
+<div class="section-head" data-kid="2-4-1">
+<div data-kid="2-4-1-1">
+<h2 class="section-title" data-kid="2-4-1-1-1" id="clubs-title">Книжкові клуби</h2>
+<p class="section-note" data-kid="2-4-1-1-2">Клуби за жанрами. Вступ зберігається лише в цьому браузері.</p>
+</div>
+<p class="section-note" data-kid="2-4-1-2">378 учасників у трьох клубах</p>
+</div>
+<div class="clubs" data-kid="2-4-2">
+<article class="panel club reveal" data-kid="2-4-2-1">
+<span class="club-icon" data-kid="2-4-2-1-1"><i aria-hidden="true" class="fa-solid fa-moon" data-kid="2-4-2-1-1-1"></i></span>
+<h3 class="club-name" data-kid="2-4-2-1-2">Нічні детективи</h3>
+<p class="club-desc" data-kid="2-4-2-1-3">Трилери й детективи, після яких важко заснути. Без спойлерів у перші дні.</p>
+<div class="club-book" data-kid="2-4-2-1-4">
+<img alt="" data-kid="2-4-2-1-4-1" decoding="async" loading="lazy" src="../../BookDrop/assets/covers/silent-patient.webp"/>
+<div data-kid="2-4-2-1-4-2"><p class="club-book-label" data-kid="2-4-2-1-4-2-1">Читаємо зараз</p><p class="club-book-title" data-kid="2-4-2-1-4-2-2">Мовчазна пацієнтка</p></div>
+</div>
+<div class="club-foot" data-kid="2-4-2-1-5">
+<span class="club-members" data-kid="2-4-2-1-5-1">128 учасників</span>
+<button aria-pressed="true" class="club-join" data-kid="2-4-2-1-5-2" type="button">Ви в клубі</button>
+</div>
+</article>
+<article class="panel club reveal" data-kid="2-4-2-2">
+<span class="club-icon" data-kid="2-4-2-2-1"><i aria-hidden="true" class="fa-solid fa-dragon" data-kid="2-4-2-2-1-1"></i></span>
+<h3 class="club-name" data-kid="2-4-2-2-2">Інші світи</h3>
+<p class="club-desc" data-kid="2-4-2-2-3">Фентезі та фантастика: від епічних саг до камерних історій про майбутнє.</p>
+<div class="club-book" data-kid="2-4-2-2-4">
+<img alt="" data-kid="2-4-2-2-4-1" decoding="async" loading="lazy" src="../../BookDrop/assets/covers/dune.webp"/>
+<div data-kid="2-4-2-2-4-2"><p class="club-book-label" data-kid="2-4-2-2-4-2-1">Читаємо зараз</p><p class="club-book-title" data-kid="2-4-2-2-4-2-2">Дюна</p></div>
+</div>
+<div class="club-foot" data-kid="2-4-2-2-5">
+<span class="club-members" data-kid="2-4-2-2-5-1">94 учасники</span>
+<button aria-pressed="false" class="club-join" data-kid="2-4-2-2-5-2" type="button">Вступити</button>
+</div>
+</article>
+<article class="panel club reveal" data-kid="2-4-2-3">
+<span class="club-icon" data-kid="2-4-2-3-1"><i aria-hidden="true" class="fa-solid fa-mug-hot" data-kid="2-4-2-3-1-1"></i></span>
+<h3 class="club-name" data-kid="2-4-2-3-2">Повільне читання</h3>
+<p class="club-desc" data-kid="2-4-2-3-3">Проза для неспішних вечорів: емоції, герої, цитати та чашка чогось теплого.</p>
+<div class="club-book" data-kid="2-4-2-3-4">
+<img alt="" data-kid="2-4-2-3-4-1" decoding="async" loading="lazy" src="../../BookDrop/assets/covers/misto.webp"/>
+<div data-kid="2-4-2-3-4-2"><p class="club-book-label" data-kid="2-4-2-3-4-2-1">Читаємо зараз</p><p class="club-book-title" data-kid="2-4-2-3-4-2-2">Місто</p></div>
+</div>
+<div class="club-foot" data-kid="2-4-2-3-5">
+<span class="club-members" data-kid="2-4-2-3-5-1">156 учасників</span>
+<button aria-pressed="false" class="club-join" data-kid="2-4-2-3-5-2" type="button">Вступити</button>
+</div>
+</article>
+</div>
+<div class="meetings" data-kid="2-4-3">
+<article class="panel meeting" data-kid="2-4-3-1">
+<div class="next-date" data-kid="2-4-3-1-1"><span data-kid="2-4-3-1-1-1">Сб</span><strong data-kid="2-4-3-1-1-2">14</strong></div>
+<div data-kid="2-4-3-1-2">
+<p class="next-name" data-kid="2-4-3-1-2-1">Нічні детективи · «Мовчазна пацієнтка»</p>
+<p class="next-meta" data-kid="2-4-3-1-2-2">14 листопада, 20:00 · онлайн · 128 учасників</p>
+</div>
+<button aria-pressed="false" class="club-join" data-kid="2-4-3-1-3" type="button">Додати в календар</button>
+</article>
+<article class="panel meeting" data-kid="2-4-3-2">
+<div class="next-date" data-kid="2-4-3-2-1"><span data-kid="2-4-3-2-1-1">Пн</span><strong data-kid="2-4-3-2-1-2">16</strong></div>
+<div data-kid="2-4-3-2-2">
+<p class="next-name" data-kid="2-4-3-2-2-1">Повільне читання · «Місто»</p>
+<p class="next-meta" data-kid="2-4-3-2-2-2">16 листопада, 19:00 · онлайн · 42 учасники</p>
+</div>
+<button aria-pressed="false" class="club-join" data-kid="2-4-3-2-3" type="button">Додати в календар</button>
+</article>
+</div>
+</section>
+<section aria-labelledby="progress-title" class="section" data-kid="2-5" id="progress">
+<div class="section-head" data-kid="2-5-1">
+<div data-kid="2-5-1-1">
+<h2 class="section-title" data-kid="2-5-1-1-1" id="progress-title">Мій прогрес</h2>
+<p class="section-note" data-kid="2-5-1-1-2">Серія, таймер і челендж рахуються з прогресу в «Моєму просторі».</p>
+</div>
+<a class="pill" data-kid="2-5-1-2" href="tracker.html" style="height:34px;font-size:12px"><i aria-hidden="true" class="fa-solid fa-arrow-right" data-kid="2-5-1-2-1"></i>Відкрити щоденник</a>
+</div>
+<div class="progress" data-kid="2-5-2">
+<section class="panel streak reveal" data-kid="2-5-2-1">
+<div class="streak-top" data-kid="2-5-2-1-1">
+<span class="streak-flame" data-kid="2-5-2-1-1-1"><i aria-hidden="true" class="fa-solid fa-fire" data-kid="2-5-2-1-1-1-1"></i></span>
+<div data-kid="2-5-2-1-1-2"><p class="streak-num" data-kid="2-5-2-1-1-2-1">7 днів</p><p class="streak-cap" data-kid="2-5-2-1-1-2-2">найдовша серія — 12 днів</p></div>
+</div>
+<div aria-hidden="true" class="dots" data-kid="2-5-2-1-2">
+<div class="dot is-on" data-kid="2-5-2-1-2-1"><span data-kid="2-5-2-1-2-1-1"><i class="fa-solid fa-check" data-kid="2-5-2-1-2-1-1-1"></i></span><em data-kid="2-5-2-1-2-1-2">Пн</em></div>
+<div class="dot is-on" data-kid="2-5-2-1-2-2"><span data-kid="2-5-2-1-2-2-1"><i class="fa-solid fa-check" data-kid="2-5-2-1-2-2-1-1"></i></span><em data-kid="2-5-2-1-2-2-2">Вт</em></div>
+<div class="dot is-on" data-kid="2-5-2-1-2-3"><span data-kid="2-5-2-1-2-3-1"><i class="fa-solid fa-check" data-kid="2-5-2-1-2-3-1-1"></i></span><em data-kid="2-5-2-1-2-3-2">Ср</em></div>
+<div class="dot is-on" data-kid="2-5-2-1-2-4"><span data-kid="2-5-2-1-2-4-1"><i class="fa-solid fa-check" data-kid="2-5-2-1-2-4-1-1"></i></span><em data-kid="2-5-2-1-2-4-2">Чт</em></div>
+<div class="dot is-on" data-kid="2-5-2-1-2-5"><span data-kid="2-5-2-1-2-5-1"><i class="fa-solid fa-check" data-kid="2-5-2-1-2-5-1-1"></i></span><em data-kid="2-5-2-1-2-5-2">Пт</em></div>
+<div class="dot is-on" data-kid="2-5-2-1-2-6"><span data-kid="2-5-2-1-2-6-1"><i class="fa-solid fa-check" data-kid="2-5-2-1-2-6-1-1"></i></span><em data-kid="2-5-2-1-2-6-2">Сб</em></div>
+<div class="dot is-on is-today" data-kid="2-5-2-1-2-7"><span data-kid="2-5-2-1-2-7-1"><i class="fa-solid fa-check" data-kid="2-5-2-1-2-7-1-1"></i></span><em data-kid="2-5-2-1-2-7-2">Нд</em></div>
+</div>
+<p class="tip-text" data-kid="2-5-2-1-3" style="font-size:11px;margin-top:12px">Сьогодні зараховано 72 сторінки.</p>
+</section>
+<section class="panel timer reveal" data-kid="2-5-2-2">
+<h3 class="tip-title" data-kid="2-5-2-2-1" style="text-align:left">Таймер читання</h3>
+<div class="timer-ring" data-kid="2-5-2-2-2" data-ring="" style="--p:100"><span class="timer-value" data-display="" data-kid="2-5-2-2-2-1">25:00</span></div>
+<div aria-label="Тривалість сесії, хвилин" class="presets" data-kid="2-5-2-2-3" role="group">
+<button aria-pressed="false" class="preset" data-kid="2-5-2-2-3-1" data-preset="15" type="button">15</button>
+<button aria-pressed="true" class="preset" data-kid="2-5-2-2-3-2" data-preset="25" type="button">25</button>
+<button aria-pressed="false" class="preset" data-kid="2-5-2-2-3-3" data-preset="45" type="button">45</button>
+</div>
+<div class="timer-actions" data-kid="2-5-2-2-4">
+<button class="btn btn-primary btn-sm" data-kid="2-5-2-2-4-1" data-toggle="" type="button">Старт</button>
+<button class="btn btn-outline btn-sm" data-kid="2-5-2-2-4-2" data-reset="" type="button">Скинути</button>
+</div>
+</section>
+<section class="panel challenge reveal" data-kid="2-5-2-3">
+<div class="challenge-top" data-kid="2-5-2-3-1">
+<div data-kid="2-5-2-3-1-1">
+<h3 class="tip-title" data-kid="2-5-2-3-1-1-1">Челендж 2026</h3>
+<p class="challenge-text" data-kid="2-5-2-3-1-1-2">Книга зараховується після останньої сторінки.</p>
+</div>
+<p class="challenge-num" data-kid="2-5-2-3-1-2">18/40</p>
+</div>
+<div aria-label="18 із 40 книг" class="challenge-bar" data-kid="2-5-2-3-2" role="img"><span class="challenge-fill" data-kid="2-5-2-3-2-1"></span></div>
+<p class="challenge-text" data-kid="2-5-2-3-3">22 книги попереду · 45% челенджу</p>
+<div class="badges-inline" data-kid="2-5-2-3-4">
+<span class="badge-chip" data-kid="2-5-2-3-4-1"><i aria-hidden="true" class="fa-solid fa-bookmark" data-kid="2-5-2-3-4-1-1"></i>Перша закладка</span>
+<span class="badge-chip" data-kid="2-5-2-3-4-2"><i aria-hidden="true" class="fa-solid fa-fire" data-kid="2-5-2-3-4-2-1"></i>Тиждень читання</span>
+<span class="badge-chip" data-kid="2-5-2-3-4-3"><i aria-hidden="true" class="fa-solid fa-file-lines" data-kid="2-5-2-3-4-3-1"></i>500 сторінок</span>
+<span class="badge-chip" data-kid="2-5-2-3-4-4" style="opacity:.6"><i aria-hidden="true" class="fa-solid fa-mountain" data-kid="2-5-2-3-4-4-1"></i>2000 сторінок</span>
+</div>
+</section>
+</div>
+</section>
+<section aria-labelledby="vote-title" class="section" data-kid="2-6" id="vote">
+<div class="section-head" data-kid="2-6-1">
+<div data-kid="2-6-1-1">
+<h2 class="section-title" data-kid="2-6-1-1-1" id="vote-title">Книга місяця: листопад</h2>
+<p class="section-note" data-kid="2-6-1-1-2">124 голоси цього місяця. Голосування до 30 листопада.</p>
+</div>
+<p class="section-note" data-kid="2-6-1-2">Обрано: «Місто» · 22%</p>
+</div>
+<div class="vote4" data-kid="2-6-2">
+<article class="panel club" data-kid="2-6-2-1" style="padding:14px">
+<div data-kid="2-6-2-1-1" style="display:flex;gap:12px;align-items:center">
+<img alt="" data-kid="2-6-2-1-1-1" decoding="async" loading="lazy" src="../../BookDrop/assets/covers/dune.webp" style="width:44px;aspect-ratio:2/3;object-fit:cover;border-radius:4px"/>
+<div data-kid="2-6-2-1-1-2" style="flex:1">
+<p class="club-book-title" data-kid="2-6-2-1-1-2-1" style="font-size:14px">Дюна</p>
+<p class="club-members" data-kid="2-6-2-1-1-2-2">Френк Герберт · 44 голоси</p>
+</div>
+<strong data-kid="2-6-2-1-1-3" style="color:var(--accent);font-size:14px">35%</strong>
+</div>
+<div class="challenge-bar" data-kid="2-6-2-1-2" style="margin-top:12px"><span class="challenge-fill" data-kid="2-6-2-1-2-1" style="width:35%"></span></div>
+</article>
+<article class="panel club" data-kid="2-6-2-2" style="padding:14px">
+<div data-kid="2-6-2-2-1" style="display:flex;gap:12px;align-items:center">
+<img alt="" data-kid="2-6-2-2-1-1" decoding="async" loading="lazy" src="../../BookDrop/assets/covers/housemaid.webp" style="width:44px;aspect-ratio:2/3;object-fit:cover;border-radius:4px"/>
+<div data-kid="2-6-2-2-1-2" style="flex:1">
+<p class="club-book-title" data-kid="2-6-2-2-1-2-1" style="font-size:14px">Служниця</p>
+<p class="club-members" data-kid="2-6-2-2-1-2-2">Фріда Мак-Фадден · 35 голосів</p>
+</div>
+<strong data-kid="2-6-2-2-1-3" style="color:var(--accent);font-size:14px">28%</strong>
+</div>
+<div class="challenge-bar" data-kid="2-6-2-2-2" style="margin-top:12px"><span class="challenge-fill" data-kid="2-6-2-2-2-1" style="width:28%"></span></div>
+</article>
+<article class="panel club" data-kid="2-6-2-3" style="padding:14px;border-color:var(--accent-violet)">
+<div data-kid="2-6-2-3-1" style="display:flex;gap:12px;align-items:center">
+<img alt="" data-kid="2-6-2-3-1-1" decoding="async" loading="lazy" src="../../BookDrop/assets/covers/misto.webp" style="width:44px;aspect-ratio:2/3;object-fit:cover;border-radius:4px"/>
+<div data-kid="2-6-2-3-1-2" style="flex:1">
+<p class="club-book-title" data-kid="2-6-2-3-1-2-1" style="font-size:14px">Місто</p>
+<p class="club-members" data-kid="2-6-2-3-1-2-2">Валер’ян Підмогильний · 27 голосів</p>
+</div>
+<strong data-kid="2-6-2-3-1-3" style="color:var(--accent);font-size:14px">22%</strong>
+</div>
+<div class="challenge-bar" data-kid="2-6-2-3-2" style="margin-top:12px"><span class="challenge-fill" data-kid="2-6-2-3-2-1" style="width:22%"></span></div>
+</article>
+<article class="panel club" data-kid="2-6-2-4" style="padding:14px">
+<div data-kid="2-6-2-4-1" style="display:flex;gap:12px;align-items:center">
+<img alt="" data-kid="2-6-2-4-1-1" decoding="async" loading="lazy" src="../../BookDrop/assets/covers/hyperion.webp" style="width:34px;aspect-ratio:2/3;object-fit:cover;border-radius:4px"/>
+<div data-kid="2-6-2-4-1-2" style="flex:1">
+<p class="club-book-title" data-kid="2-6-2-4-1-2-1" style="font-size:14px">Основа</p>
+<p class="club-members" data-kid="2-6-2-4-1-2-2">Айзек Азімов · 18 голосів</p>
+</div>
+<strong data-kid="2-6-2-4-1-3" style="color:var(--accent);font-size:14px">15%</strong>
+</div>
+<div class="challenge-bar" data-kid="2-6-2-4-2" style="margin-top:12px"><span class="challenge-fill" data-kid="2-6-2-4-2-1" style="width:15%"></span></div>
+</article>
+</div>
+</section>
+<section aria-labelledby="discussion-title" class="section" data-kid="2-7" id="discussion">
+<div class="section-head" data-kid="2-7-1">
+<div data-kid="2-7-1-1">
+<h2 class="section-title" data-kid="2-7-1-1-1" id="discussion-title">Обговорення й відгуки</h2>
+<p class="section-note" data-kid="2-7-1-1-2">Поділись враженнями про книгу. Нові відгуки видно лише тобі.</p>
+</div>
+<p class="section-note" data-kid="2-7-1-2">128 відгуків · 3 мої</p>
+</div>
+<div class="disc-head" data-kid="2-7-2">
+<div aria-label="Фільтри відгуків" class="filters" data-kid="2-7-2-1" role="search">
+<input aria-label="Пошук відгуків" data-kid="2-7-2-1-1" placeholder="Книга, автор або слово" type="search"/>
+<select aria-label="Жанр" data-kid="2-7-2-1-2"><option data-kid="2-7-2-1-2-1">Усі жанри</option><option data-kid="2-7-2-1-2-2">Детектив</option><option data-kid="2-7-2-1-2-3">Фантастика</option><option data-kid="2-7-2-1-2-4">Сучасна проза</option></select>
+<select aria-label="Сортування" data-kid="2-7-2-1-3"><option data-kid="2-7-2-1-3-1">Спочатку нові</option><option data-kid="2-7-2-1-3-2">Популярні</option></select>
+</div>
+<button class="btn btn-primary btn-sm" data-kid="2-7-2-2" data-review-toggle="" type="button"><i aria-hidden="true" class="fa-solid fa-pen" data-kid="2-7-2-2-1"></i>Написати відгук</button>
+</div>
+<div class="posts" data-kid="2-7-3">
+<article class="panel post reveal" data-kid="2-7-3-1">
+<div class="post-cover" data-kid="2-7-3-1-1"><img alt="" data-kid="2-7-3-1-1-1" decoding="async" loading="lazy" src="../../BookDrop/assets/covers/dune.webp"/></div>
+<div data-kid="2-7-3-1-2">
+<h3 class="post-book" data-kid="2-7-3-1-2-1">Дюна</h3>
+<p class="post-meta" data-kid="2-7-3-1-2-2">Олена · 8 листопада · Наукова фантастика</p>
+<p class="post-text" data-kid="2-7-3-1-2-3">Перші сто сторінок ішли повільно, далі вже не могла відкласти. Політичні інтриги тут цікавіші за битви.</p>
+<div class="post-actions" data-kid="2-7-3-1-2-4">
+<button aria-pressed="false" class="like" data-kid="2-7-3-1-2-4-1" type="button"><i aria-hidden="true" class="fa-regular fa-heart" data-kid="2-7-3-1-2-4-1-1"></i>12</button>
+<span data-kid="2-7-3-1-2-4-2"><i aria-hidden="true" class="fa-regular fa-comment" data-kid="2-7-3-1-2-4-2-1"></i> 4 відповіді</span>
+</div>
+</div>
+<span class="rate" data-kid="2-7-3-1-3"><i aria-hidden="true" class="fa-solid fa-star" data-kid="2-7-3-1-3-1"></i>5,0</span>
+</article>
+<article class="panel post reveal" data-kid="2-7-3-2">
+<div class="post-cover" data-kid="2-7-3-2-1"><img alt="" data-kid="2-7-3-2-1-1" decoding="async" loading="lazy" src="../../BookDrop/assets/covers/silent-patient.webp"/></div>
+<div data-kid="2-7-3-2-2">
+<h3 class="post-book" data-kid="2-7-3-2-2-1">Мовчазна пацієнтка</h3>
+<p class="post-meta" data-kid="2-7-3-2-2-2">Максим · 7 листопада · Психологічний трилер</p>
+<p class="post-text" data-kid="2-7-3-2-2-3">Фінал справді змінює все, що було до нього. Добре, що не читав відгуків заздалегідь.</p>
+<div class="post-actions" data-kid="2-7-3-2-2-4">
+<button aria-pressed="true" class="like" data-kid="2-7-3-2-2-4-1" type="button"><i aria-hidden="true" class="fa-solid fa-heart" data-kid="2-7-3-2-2-4-1-1"></i>7</button>
+<span data-kid="2-7-3-2-2-4-2"><i aria-hidden="true" class="fa-regular fa-comment" data-kid="2-7-3-2-2-4-2-1"></i> 2 відповіді</span>
+</div>
+</div>
+<span class="rate" data-kid="2-7-3-2-3"><i aria-hidden="true" class="fa-solid fa-star" data-kid="2-7-3-2-3-1"></i>4,0</span>
+</article>
+</div>
+<form class="panel review" data-kid="2-7-4" data-review="" hidden="">
+<h3 data-kid="2-7-4-1">Написати відгук</h3>
+<div class="row" data-kid="2-7-4-2">
+<input aria-label="Ім’я" data-kid="2-7-4-2-1" placeholder="Ім’я (необов’язково)" type="text"/>
+<select aria-label="Книга" data-kid="2-7-4-2-2"><option data-kid="2-7-4-2-2-1">Мовчазна пацієнтка</option><option data-kid="2-7-4-2-2-2">Дюна</option><option data-kid="2-7-4-2-2-3">Місто</option></select>
+</div>
+<textarea aria-label="Текст відгуку" data-kid="2-7-4-3" placeholder="Що тебе зачепило? Без спойлерів!"></textarea>
+<div data-kid="2-7-4-4" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+<p class="post-meta" data-kid="2-7-4-4-1" style="margin:0">0 / 600 символів</p>
+<button class="btn btn-primary btn-sm" data-kid="2-7-4-4-2" type="submit">Опублікувати</button>
+</div>
+</form>
+</section>
+<section aria-labelledby="more-title" class="section" data-kid="2-8" id="more">
+<div class="section-head" data-kid="2-8-1">
+<div data-kid="2-8-1-1">
+<h2 class="section-title" data-kid="2-8-1-1-1" id="more-title">Пропозиції та правила</h2>
+<p class="section-note" data-kid="2-8-1-1-2">Каталог, правила спільноти й контакти в одному місці.</p>
+</div>
+</div>
+<div class="more" data-kid="2-8-2">
+<form class="panel form" data-kid="2-8-2-1" onsubmit="return false">
+<h3 data-kid="2-8-2-1-1">Запропонувати книгу в каталог</h3>
+<label data-kid="2-8-2-1-2">Назва книги<input data-kid="2-8-2-1-2-1" placeholder="Наприклад, «Тіні забутих предків»" type="text"/></label>
+<label data-kid="2-8-2-1-3">Автор<input data-kid="2-8-2-1-3-1" placeholder="Імʼя та прізвище" type="text"/></label>
+<label class="wide" data-kid="2-8-2-1-4">Коментар<input data-kid="2-8-2-1-4-1" placeholder="Який настрій створює ця книга?" type="text"/></label>
+<div class="actions" data-kid="2-8-2-1-5">
+<p class="section-note" data-kid="2-8-2-1-5-1" style="margin:0">Дані зберігаються лише в цьому браузері.</p>
+<button class="btn btn-primary" data-kid="2-8-2-1-5-2" type="submit">Надіслати дроп</button>
+</div>
+</form>
+<div class="panel rules" data-kid="2-8-2-2">
+<h3 data-kid="2-8-2-2-1">Правила спільноти</h3>
+<ul class="rules-list" data-kid="2-8-2-2-2">
+<li data-kid="2-8-2-2-2-1"><i aria-hidden="true" class="fa-solid fa-check" data-kid="2-8-2-2-2-1-1"></i><span data-kid="2-8-2-2-2-1-2">Без спойлерів: не розкривай фінал і ключові повороти.</span></li>
+<li data-kid="2-8-2-2-2-2"><i aria-hidden="true" class="fa-solid fa-check" data-kid="2-8-2-2-2-2-1"></i><span data-kid="2-8-2-2-2-2-2">Критикуй книгу, а не людей, які її люблять.</span></li>
+<li data-kid="2-8-2-2-2-3"><i aria-hidden="true" class="fa-solid fa-check" data-kid="2-8-2-2-2-3-1"></i><span data-kid="2-8-2-2-2-3-2">Пиши від себе: власні враження цінніші за переказ сюжету.</span></li>
+<li data-kid="2-8-2-2-2-4"><i aria-hidden="true" class="fa-solid fa-check" data-kid="2-8-2-2-2-4-1"></i><span data-kid="2-8-2-2-2-4-2">Не публікуй особисті дані — свої чи чужі.</span></li>
+</ul>
+<div class="contact" data-kid="2-8-2-2-3">
+<a data-kid="2-8-2-2-3-1" href="https://instagram.com" rel="noopener noreferrer" target="_blank"><i aria-hidden="true" class="fa-brands fa-instagram" data-kid="2-8-2-2-3-1-1"></i>Instagram</a>
+<a data-kid="2-8-2-2-3-2" href="about.html"><i aria-hidden="true" class="fa-solid fa-circle-info" data-kid="2-8-2-2-3-2-1"></i>Про BookDrop</a>
+<a data-kid="2-8-2-2-3-3" href="tracker.html"><i aria-hidden="true" class="fa-solid fa-book-open" data-kid="2-8-2-2-3-3-1"></i>Мій простір</a>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="site-footer" data-kid="3">
+<div class="footer-inner" data-kid="3-1">
+<div class="footer-brand" data-kid="3-1-1">
+<a class="logo" data-kid="3-1-1-1" href="index.html"><span class="logo-text" data-kid="3-1-1-1-1">BookDrop<span class="logo-dot" data-kid="3-1-1-1-1-1">.</span></span></a>
+<p class="footer-tagline" data-kid="3-1-1-2">Хороші історії знаходять тебе. У правильний момент.</p>
+<small class="copyright" data-kid="3-1-1-3">© 2026 BookDrop.</small>
+</div>
+<div data-kid="3-1-2">
+<p class="footer-title" data-kid="3-1-2-1">Сторінки</p>
+<ul class="footer-list footer-links" data-kid="3-1-2-2">
+<li data-kid="3-1-2-2-1"><a data-kid="3-1-2-2-1-1" href="index.html">Головна</a></li>
+<li data-kid="3-1-2-2-2"><a data-kid="3-1-2-2-2-1" href="about.html">Про нас</a></li>
+<li data-kid="3-1-2-2-3"><a data-kid="3-1-2-2-3-1" href="tracker.html">Мій простір</a></li>
+<li data-kid="3-1-2-2-4"><a data-kid="3-1-2-2-4-1" href="community.html">Спільнота</a></li>
+</ul>
+</div>
+<div data-kid="3-1-3">
+<p class="footer-title" data-kid="3-1-3-1">Мережі</p>
+<ul class="footer-list footer-links" data-kid="3-1-3-2">
+<li data-kid="3-1-3-2-1"><a data-kid="3-1-3-2-1-1" href="https://instagram.com" rel="noopener noreferrer" target="_blank"><i aria-hidden="true" class="fa-brands fa-instagram" data-kid="3-1-3-2-1-1-1"></i>Instagram</a></li>
+<li data-kid="3-1-3-2-2"><a data-kid="3-1-3-2-2-1" href="community.html">Контакти</a></li>
+</ul>
+</div>
+<div class="privacy-box" data-kid="3-1-4">
+<i aria-hidden="true" class="fa-solid fa-circle-info" data-kid="3-1-4-1"></i>
+<div data-kid="3-1-4-2">
+<strong data-kid="3-1-4-2-1">Дані зберігаються локально у твоєму браузері</strong>
+<span data-kid="3-1-4-2-2">Без реєстрації та трекінгу (localStorage)</span>
+</div>
+</div>
+</div>
+</footer>
+<script>
+(function () {
+  const root = document.documentElement;
+  document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      root.setAttribute('data-theme', root.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+    });
+  });
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-in');
+      io.unobserve(entry.target);
+    });
+  }, { threshold: 0.2 });
+  document.querySelectorAll('.reveal, .challenge').forEach((el) => io.observe(el));
+
+  const toLocale = (n) => n.toLocaleString('uk-UA').replace(/\u00A0/g, ' ');
+  document.querySelectorAll('[data-count]').forEach((el) => {
+    const target = Number(el.dataset.count);
+    const start = performance.now();
+    const tick = (now) => {
+      const p = Math.min(1, (now - start) / 600);
+      el.textContent = toLocale(Math.round(target * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+
+  const pills = Array.from(document.querySelectorAll('.pill[data-target]'));
+  const sections = pills.map((p) => document.getElementById(p.dataset.target)).filter(Boolean);
+  if (sections.length) {
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        document.querySelectorAll('.pill').forEach((p) => p.classList.toggle('is-active', p.dataset.target === entry.target.id));
+      });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+    sections.forEach((s) => spy.observe(s));
+  }
+
+  const ring = document.querySelector('[data-ring]');
+  const display = document.querySelector('[data-display]');
+  const toggle = document.querySelector('[data-toggle]');
+  const reset = document.querySelector('[data-reset]');
+  const presets = Array.from(document.querySelectorAll('[data-preset]'));
+  let total = 25 * 60;
+  let left = total;
+  let ticker = null;
+  const render = () => {
+    display.textContent = String(Math.floor(left / 60)).padStart(2, '0') + ':' + String(left % 60).padStart(2, '0');
+    ring.style.setProperty('--p', String(((total - left) / total) * 100));
+  };
+  const stop = () => { clearInterval(ticker); ticker = null; toggle.textContent = 'Старт'; };
+  toggle.addEventListener('click', () => {
+    if (ticker) { stop(); return; }
+    toggle.textContent = 'Пауза';
+    ticker = setInterval(() => { left = Math.max(0, left - 1); render(); if (left === 0) stop(); }, 1000);
+  });
+  reset.addEventListener('click', () => { left = total; stop(); render(); });
+  presets.forEach((chip) => chip.addEventListener('click', () => {
+    presets.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+    total = Number(chip.dataset.preset) * 60;
+    left = total;
+    stop();
+    render();
+  }));
+  render();
+
+  document.querySelectorAll('.club-join').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (btn.textContent.includes('календар')) return;
+      const joined = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', String(!joined));
+      btn.textContent = joined ? 'Вступити' : 'Ви в клубі';
+    });
+  });
+
+  document.querySelectorAll('.like').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const pressed = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', String(!pressed));
+      btn.querySelector('i').className = pressed ? 'fa-regular fa-heart' : 'fa-solid fa-heart';
+    });
+  });
+
+  const review = document.querySelector('[data-review]');
+  document.querySelector('[data-review-toggle]').addEventListener('click', () => {
+    review.hidden = !review.hidden;
+    if (!review.hidden) review.querySelector('textarea').focus();
+  });
+
+  document.querySelectorAll('[data-save]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      btn.innerHTML = '<i class="fa-solid fa-heart" aria-hidden="true"></i>У вішлисті';
+      btn.style.borderColor = 'var(--accent-violet)';
+      btn.style.color = 'var(--accent)';
+    });
+  });
+})();
+</script></div>
+</body></html>

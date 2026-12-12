@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="uk" class="dark" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Книжковий всесвіт BookDrop: досліджуй карту зв’язків між книгами й порівнюй їхні жанри, настрої та тропи в Book DNA.">
+  <title>Книжковий всесвіт — BookDrop.</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+  <script>
+    try {
+      if ((localStorage.getItem('bookdrop-theme') || localStorage.getItem('theme')) === 'light') {
+        document.documentElement.classList.remove('dark');
+        document.documentElement.dataset.theme = 'light';
+      }
+    } catch {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&amp;family=Raleway:wght@500..900&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="css/tailwind.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/universe.css">
+  <script src="js/books.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/page-ui.js" defer></script>
+  <script src="js/universe.js" type="module"></script>
+</head>
+<body class="universe-page">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-indigo-600 focus:text-white">Перейти до основного вмісту</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="index.html" class="logo site-header-logo" aria-label="BookDrop. — на головну сторінку">
+        <svg class="logo-b-icon w-7 h-6" viewBox="0 0 28 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M2 5h16c1.1 0 2 .9 2 2s-.9 2-2 2H2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M5 7h10" stroke="#6366F1" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M2 11h18c1.1 0 2 .9 2 2s-.9 2-2 2H2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M5 13h12" stroke="#6366F1" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M2 17h16c1.1 0 2 .9 2 2s-.9 2-2 2H2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M5 19h10" stroke="#6366F1" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span class="logo-text">ookDrop<span class="logo-dot">.</span></span>
+      </a>
+      <nav class="site-desktop-nav" aria-label="Головна навігація">
+        <ul class="site-nav-list">
+          <li><a href="index.html">Головна</a></li>
+          <li><a href="universe.html" aria-current="page">Книжковий всесвіт</a></li>
+          <li><a href="tracker.html">Мій простір</a></li>
+          <li><a href="community.html">Спільнота</a></li>
+          <li><a href="about.html">Про нас</a></li>
+        </ul>
+      </nav>
+      <div class="site-header-actions">
+        <button type="button" data-theme-toggle class="btn-theme site-header-control" aria-label="Перемкнути тему сайту">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/></svg>
+        </button>
+        <a href="tracker.html#wishlist" class="wishlist-badge site-header-control" aria-label="Перейти у вішлист">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 9.1c0 3.5-5.3 7.6-8.8 10-3.5-2.4-8.8-6.5-8.8-10a4.6 4.6 0 0 1 8.8-1.9 4.6 4.6 0 0 1 8.8 1.9Z"/></svg>
+          <span class="wishlist-count" aria-hidden="true">0</span>
+        </a>
+        <a href="index.html#matcher" class="site-header-cta">Підібрати книгу</a>
+        <button type="button" id="mobile-menu-btn" class="btn-theme site-header-control" aria-label="Відкрити головне меню" aria-expanded="false" aria-controls="mobile-menu">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="site-menu-open" d="M4 6h16M4 12h16M4 18h16"/><path class="site-menu-close" d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-menu" class="site-mobile-nav hidden" aria-label="Мобільна навігація">
+      <ul class="site-nav-list">
+        <li><a href="index.html">Головна</a></li>
+        <li><a href="universe.html" aria-current="page">Книжковий всесвіт</a></li>
+        <li><a href="tracker.html">Мій простір</a></li>
+        <li><a href="community.html">Спільнота</a></li>
+        <li><a href="about.html">Про нас</a></li>
+      </ul>
+      <a href="index.html#matcher" class="site-header-cta">Підібрати книгу</a>
+    </nav>
+  </header>
+
+  <main id="main-content" class="universe-shell" tabindex="-1">
+    <div class="universe-intro">
+      <div>
+        <h1>Книжковий <span>всесвіт</span></h1>
+        <p>Досліджуй, як книги пов’язані між собою, і знаходь наступну історію за жанром, настроєм чи улюбленим тропом.</p>
+      </div>
+      <a class="universe-button" href="#book-dna">Порівняти книги <span aria-hidden="true">↓</span></a>
+    </div>
+
+    <section aria-labelledby="map-title" class="universe-section">
+      <div class="universe-section-head">
+        <h2 id="map-title">Карта зв’язків</h2>
+        <p id="map-count" role="status">Завантажуємо каталог…</p>
+      </div>
+      <form id="map-filters" class="universe-filters" role="search" aria-label="Пошук на карті">
+        <label>Назва або автор<input id="map-search" type="search" placeholder="Наприклад, Дюна" autocomplete="off" aria-describedby="map-search-status"></label>
+        <label>Жанр<select id="map-genre"><option value="">Усі жанри</option></select></label>
+        <label>Настрій<select id="map-mood"><option value="">Усі настрої</option></select></label>
+        <label>Напруга<select id="map-tension"><option value="">Будь-яка</option><option value="1">Низька · 1–3</option><option value="4">Середня · 4–6</option><option value="7">Висока · 7–10</option><option value="unknown">Без оцінки</option></select></label>
+        <button class="universe-button" type="reset">Очистити</button>
+      </form>
+      <div class="universe-map-bar">
+        <div class="universe-map-modes" role="group" aria-label="Режим карти">
+          <button class="universe-button" type="button" id="map-mode-all" aria-pressed="true">Увесь всесвіт</button>
+          <button class="universe-button" type="button" id="map-mode-related" aria-pressed="false" disabled>Схожі книги</button>
+        </div>
+        <button class="universe-button" type="button" id="map-overview">Повернутися до загальної карти</button>
+        <p id="map-search-status" role="status"></p>
+      </div>
+
+      <div class="universe-explorer">
+        <div class="universe-map">
+          <div class="universe-sky">
+            <canvas id="map-canvas" tabindex="0" aria-label="Інтерактивна карта книг" aria-describedby="map-help">Скористайся списком книг під картою.</canvas>
+            <p id="map-empty" hidden>Книг за цими фільтрами немає. Зміни або очисть фільтри.</p>
+            <div id="map-tooltip" class="universe-map-tooltip" aria-hidden="true" hidden></div>
+            <div class="universe-map-tools" role="group" aria-label="Масштаб карти">
+              <button class="universe-icon" id="zoom-in" type="button" aria-label="Збільшити масштаб">+</button>
+              <button class="universe-icon" id="zoom-out" type="button" aria-label="Зменшити масштаб">−</button>
+              <button class="universe-icon" id="zoom-reset" type="button" aria-label="Скинути масштаб і положення">↺</button>
+            </div>
+          </div>
+          <div class="universe-map-caption">
+            <ul id="map-legend" class="universe-legend" aria-label="Кольори жанрових груп"></ul>
+            <p id="map-help">Наведи вказівник на вершину, щоб побачити назву, або на лінію, щоб переглянути відсоток схожості. Перетягуй карту чи вершини. Масштабуй колесом, жестом двома пальцями або кнопками + і −. Стрілки рухають карту, Alt зі стрілками рухає вибрану вершину, Home скидає масштаб.</p>
+            <label><span id="map-list-caption">Книги на карті</span><select id="map-results"><option value="">Відкрити книгу зі списку</option></select></label>
+          </div>
+        </div>
+        <aside id="selected-book" class="universe-details" aria-labelledby="details-title" tabindex="-1">
+          <h3 id="details-title">Вибрана книга</h3>
+          <p id="map-selection" class="sr-only" role="status"></p>
+          <div id="map-detail"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="book-dna" class="universe-section universe-dna" aria-labelledby="dna-title">
+      <div class="universe-section-head">
+        <h2 id="dna-title" lang="en">Book DNA</h2>
+        <p id="dna-picker-help">Знайди книги за назвою або автором. Стрілки переміщують вибір, Enter підтверджує.</p>
+      </div>
+      <div class="universe-pair">
+        <div class="universe-picker">
+          <label for="dna-first">Книга A</label>
+          <div class="universe-picker-field">
+            <input id="dna-first" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="dna-first-list" aria-describedby="dna-picker-help" autocomplete="off" placeholder="Назва або автор">
+            <button id="dna-first-clear" class="universe-icon" type="button" aria-label="Скинути вибір книги A" hidden>×</button>
+          </div>
+          <ul id="dna-first-list" class="universe-options" role="listbox" aria-label="Книги для поля A" hidden></ul>
+          <p id="dna-first-status" class="universe-picker-status" role="status"></p>
+        </div>
+        <div class="universe-picker">
+          <label for="dna-second">Книга B</label>
+          <div class="universe-picker-field">
+            <input id="dna-second" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="dna-second-list" aria-describedby="dna-picker-help" autocomplete="off" placeholder="Назва або автор">
+            <button id="dna-second-clear" class="universe-icon" type="button" aria-label="Скинути вибір книги B" hidden>×</button>
+          </div>
+          <ul id="dna-second-list" class="universe-options" role="listbox" aria-label="Книги для поля B" hidden></ul>
+          <p id="dna-second-status" class="universe-picker-status" role="status"></p>
+        </div>
+      </div>
+      <p id="dna-status" role="status">Знайди дві книги за назвою чи автором або додай їх із карти.</p>
+      <div id="dna-output" hidden></div>
+    </section>
+    <noscript><p>Увімкни JavaScript, щоб працювати з картою та Book DNA.</p></noscript>
+  </main>
+
+  <footer class="site-footer universe-footer">
+    <div class="universe-shell">
+      <div class="footer-brand"><a class="logo-text" href="index.html">BookDrop<span class="logo-dot">.</span></a></div>
+      <nav aria-label="Навігація у підвалі"><a href="tracker.html#wishlist">Вішлист</a><a href="community.html">Спільнота</a><a href="universe.html" aria-current="page">Книжковий всесвіт</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

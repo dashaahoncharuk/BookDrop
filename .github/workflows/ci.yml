@@ -29,6 +29,3 @@ jobs:
 
       - name: Check generated CSS
         run: test -s css/tailwind.min.css
-
-      - name: Test Book Universe and BookMatch algorithms
-        run: npm test

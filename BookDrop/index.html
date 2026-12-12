@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="uk" class="dark scroll-smooth" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BookDrop. — персоналізований підбір книг за атмосферою та рівнем напруги без обов'язкової реєстрації.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:site_name" content="BookDrop.">
+  <meta property="og:title" content="BookDrop: Drop everything. Read the vibe.">
+  <meta property="og:description" content="Інтерактивний підбір книжок під твій настрій та рівень напруги без спойлерів.">
+  <title>Підбір книг під настрій та вайб — BookDrop.</title>
+
+  <!-- Векторний Favicon сайту -->
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+
+  <!-- 1. Google Fonts: шрифти Inter та Raleway -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+  <!-- 2. Font Awesome 6: набір іконок -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <!-- 3. Локальна збірка Tailwind CSS -->
+  <link rel="stylesheet" href="css/tailwind.min.css">
+  
+  <!-- Запобігання мерехтінню теми перед завантаженням DOM -->
+  <script>
+    (() => {
+      try {
+        const savedTheme = localStorage.getItem('bookdrop-theme') || localStorage.getItem('theme');
+        if (savedTheme === 'light') {
+          document.documentElement.classList.remove('dark');
+          document.documentElement.setAttribute('data-theme', 'light');
+        } else {
+          document.documentElement.classList.add('dark');
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+
+  <!-- 4. [ЛР №10] CDN-стилі плагінів: Swiper v11 та Fancybox v5 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css">
+
+  <!-- 5. Нативні стилі -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home-discovery.css">
+  <link rel="stylesheet" href="css/bookmatch.css">
+
+  <!-- 6. [ЛР №10] CDN-скрипти плагінів (defer зберігає порядок виконання) -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12" defer></script>
+
+  <!-- 7. Нативні скрипти (порядок важливий: books.js перед app.js, plugins.js останнім) -->
+  <script src="js/books.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/blind-date.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/bookmatch.js" type="module"></script>
+  <script src="js/plugins.js" defer></script>
+  <script src="js/page-ui.js" defer></script>
+</head>
+<body class="bg-zinc-50 text-zinc-900 dark:bg-[#121212] dark:text-[#F9FAFB] font-sans antialiased transition-colors duration-300 selection:bg-indigo-600 selection:text-white">
+
+  <!-- WCAG 2.2 AA: Посилання для швидкого переходу до основного контенту клавіатурою -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-indigo-600 focus:text-white focus:rounded-lg focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-indigo-300">
+    Перейти до основного вмісту
+  </a>
+
+  <!-- ========================================================================
+       КОМПОНЕНТ 1: ШАПКА САЙТУ (HEADER)
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="index.html" class="logo site-header-logo" aria-label="BookDrop. — на головну сторінку">
+        <svg class="logo-b-icon w-7 h-6" viewBox="0 0 28 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M2 5h16c1.1 0 2 .9 2 2s-.9 2-2 2H2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M5 7h10" stroke="#6366F1" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M2 11h18c1.1 0 2 .9 2 2s-.9 2-2 2H2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M5 13h12" stroke="#6366F1" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M2 17h16c1.1 0 2 .9 2 2s-.9 2-2 2H2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M5 19h10" stroke="#6366F1" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span class="logo-text">ookDrop<span class="logo-dot">.</span></span>
+      </a>
+      <nav class="site-desktop-nav" aria-label="Головна навігація">
+        <ul class="site-nav-list">
+          <li><a href="index.html" aria-current="page">Головна</a></li>
+          <li><a href="universe.html">Книжковий всесвіт</a></li>
+          <li><a href="tracker.html">Мій простір</a></li>
+          <li><a href="community.html">Спільнота</a></li>
+          <li><a href="about.html">Про нас</a></li>
+        </ul>
+      </nav>
+      <div class="site-header-actions">
+        <button type="button" data-theme-toggle class="btn-theme site-header-control" aria-label="Перемкнути тему сайту">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/></svg>
+        </button>
+        <a href="tracker.html#wishlist" class="wishlist-badge site-header-control" aria-label="Перейти у вішлист">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 9.1c0 3.5-5.3 7.6-8.8 10-3.5-2.4-8.8-6.5-8.8-10a4.6 4.6 0 0 1 8.8-1.9 4.6 4.6 0 0 1 8.8 1.9Z"/></svg>
+          <span class="wishlist-count" aria-hidden="true">0</span>
+        </a>
+        <a href="#matcher" class="site-header-cta">Підібрати книгу</a>
+        <button type="button" id="mobile-menu-btn" class="btn-theme site-header-control" aria-label="Відкрити головне меню" aria-expanded="false" aria-controls="mobile-menu">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="site-menu-open" d="M4 6h16M4 12h16M4 18h16"/><path class="site-menu-close" d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-menu" class="site-mobile-nav hidden" aria-label="Мобільна навігація">
+      <ul class="site-nav-list">
+        <li><a href="index.html" aria-current="page">Головна</a></li>
+        <li><a href="universe.html">Книжковий всесвіт</a></li>
+        <li><a href="tracker.html">Мій простір</a></li>
+        <li><a href="community.html">Спільнота</a></li>
+        <li><a href="about.html">Про нас</a></li>
+      </ul>
+      <a href="#matcher" class="site-header-cta">Підібрати книгу</a>
+    </nav>
+  </header>
+
+  <!-- ========================================================================
+       ОСНОВНИЙ ВМІСТ СТОРІНКИ (MAIN)
+       ======================================================================== -->
+  <main id="main-content" tabindex="-1">
+
+    <!-- 1. СЕКЦІЯ: HERO З ВІДЕО ТА РЕЗЕРВНИМ ПОСТЕРОМ -->
+    <section class="hero-section relative overflow-hidden" aria-labelledby="hero-title">
+
+      <!-- Фонове відео: autoplay, muted, loop, playsinline обов'язкові для роботи -->
+      <div class="hero-video-bg absolute inset-0 w-full h-full pointer-events-none z-0 overflow-hidden">
+        <video
+    id="hero-video"
+    class="w-full h-full object-cover object-right"
+    muted
+    loop
+    playsinline
+    preload="none"
+    poster="assets/images/hero_bg.webp">
+    <source
+        data-src="assets/images/hero-optimized.mp4"
+        type="video/mp4">
+</video>
+        <!-- Градієнтний оверлей для забезпечення контрасту за WCAG AA -->
+        <div class="hero-overlay"></div>
+      </div>
+
+      <div class="container hero-container relative z-10">
+        <div class="hero-content">
+          <span class="badge-tag"><span aria-hidden="true">#</span>DropEverything</span>
+
+          <!-- [ЛР №10] Typed.js: sr-only містить повний заголовок для скрінрідерів -->
+          <h1 id="hero-title" class="hero-title">
+            Знайди книгу під свій настрій:
+            <span class="sr-only">психологічний трилер, затишний роман або містика.</span>
+            <span id="typed-text" aria-hidden="true">психологічний трилер</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            BookMatch підбирає до чотирьох книг за настроєм, жанром і темпом читання. Кількість рекомендацій залежить від твоїх відповідей.
+          </p>
+          <div class="hero-actions">
+            <a href="#matcher" class="btn btn-primary">
+              Знайти книгу під настрій <i class="fa-solid fa-magnifying-glass icon-btn" aria-hidden="true"></i>
+            </a>
+            <a href="tracker.html" class="btn btn-secondary">
+              Мій простір <i class="fa-solid fa-book-bookmark icon-btn" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- РОЗДІЛЬНА ТРАКА МІЖ СЕКЦІЯМИ -->
+    <div class="divider-section">
+      <div class="container section-divider-bar">
+        <span class="divider-text">ТВІЙ НАСТРІЙ — НАЙКРАЩИЙ ОРІЄНТИР</span>
+        <a href="#features" class="divider-link">
+          Гортай до свого наступного відкриття <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+
+    <section class="bookmatch" id="matcher" aria-labelledby="quiz-title">
+      <div class="bookmatch-shell">
+        <header class="bookmatch-intro">
+          <h2 id="quiz-title" lang="en">BookMatch</h2>
+          <p>Підбери книгу під свій настрій, час і улюблені сюжети.</p>
+        </header>
+
+        <div id="bookmatch-wizard" hidden>
+          <div class="bookmatch-progress">
+            <label for="bookmatch-progress" id="bookmatch-step-label">Питання 1 з 6</label>
+            <progress id="bookmatch-progress" max="6" value="1"></progress>
+            <button type="button" class="bookmatch-text-action" id="bookmatch-review">Мої відповіді</button>
+          </div>
+          <div id="bookmatch-question" class="bookmatch-question"></div>
+          <div class="bookmatch-nav">
+            <button type="button" class="bookmatch-button" id="bookmatch-back">Назад</button>
+            <button type="button" class="bookmatch-text-action" id="bookmatch-skip">Пропустити</button>
+            <button type="button" class="bookmatch-button bookmatch-primary" id="bookmatch-next">Далі</button>
+          </div>
+        </div>
+        <div id="bookmatch-recap" hidden>
+          <h3 id="bookmatch-recap-title" tabindex="-1">Твої відповіді</h3>
+          <dl id="bookmatch-answers"></dl>
+          <label class="bookmatch-checkbox"><input type="checkbox" id="bookmatch-unread"> Виключити вже прочитані книги</label>
+          <label class="bookmatch-checkbox"><input type="checkbox" id="bookmatch-strict-pages" aria-describedby="bookmatch-strict-help"> Обсяг книги принциповий</label>
+          <p class="bookmatch-muted bookmatch-filter-help" id="bookmatch-strict-help">Застосовується після вибору діапазону сторінок.</p>
+          <div class="bookmatch-nav">
+            <button type="button" class="bookmatch-button" id="bookmatch-reset">Почати спочатку</button>
+            <button type="button" class="bookmatch-button bookmatch-primary" id="bookmatch-submit">Показати добірку</button>
+          </div>
+        </div>
+        <p id="bookmatch-unavailable">Завантажуємо каталог…</p>
+        <noscript><p>Для підбору книжок увімкни JavaScript.</p></noscript>
+      </div>
+    </section>
+
+    <section class="bookmatch-results" id="books" aria-labelledby="books-title" hidden>
+      <div class="bookmatch-results-head">
+        <h2 id="books-title" tabindex="-1">Твоя добірка</h2>
+        <a class="bookmatch-text-action" href="#matcher" id="bookmatch-edit">Переглянути відповіді</a>
+      </div>
+      <p id="bookmatch-result-status"></p>
+      <button class="bookmatch-button" id="bookmatch-relax-pages" type="button" hidden>Дозволити інший обсяг</button>
+      <ol id="recommendations-container" class="bookmatch-list"></ol>
+    </section>
+
+    <!-- 3. СЕКЦІЯ: ПЕРЕВАГИ СЕРВІСУ -->
+    <section class="py-12 md:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" id="features" aria-labelledby="features-title">
+      <div class="mb-10 max-w-2xl">
+        <span class="inline-flex items-center gap-1 text-xs font-semibold tracking-wider uppercase text-indigo-600 dark:text-indigo-400 mb-2">
+          <span aria-hidden="true">#</span>ЧИТАННЯ БЕЗ ЗАЙВОГО ШУМУ
+        </span>
+        <h2 id="features-title" class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-white">
+          Менше пошуку. Більше резонансу.
+        </h2>
+        <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-2 leading-relaxed">
+          Персоналізований підбір без сюжетних спойлерів, нескінченних списків та обов'язкової реєстрації.
+        </p>
+      </div>
+
+      <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <li class="feature-card relative flex flex-col h-full p-6 bg-white dark:bg-[#18181B] border border-zinc-200 dark:border-[#3F3F46] rounded-2xl shadow-sm dark:shadow-none transition-all duration-300 motion-safe:hover:-translate-y-1 hover:border-indigo-500 hover:shadow-lg">
+          <div class="w-12 h-12 rounded-xl bg-zinc-100 dark:bg-[#27272A] border border-zinc-200 dark:border-[#3F3F46] flex items-center justify-center mb-5">
+            <img src="assets/icons/icon-mood.svg" onerror="this.onerror=null; this.src='assets/icons/icon-mood.png';" alt="" aria-hidden="true" loading="lazy" decoding="async" width="24" height="24" class="w-6 h-6">
+          </div>
+          <h3 class="text-lg font-bold text-zinc-900 dark:text-white" lang="en">BookMatch</h3>
+          <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-2 leading-relaxed">Знайди книгу під настрій, жанр та улюблені сюжетні мотиви.</p>
+        </li>
+
+        <li class="feature-card relative flex flex-col h-full p-6 bg-white dark:bg-[#18181B] border border-zinc-200 dark:border-[#3F3F46] rounded-2xl shadow-sm dark:shadow-none transition-all duration-300 motion-safe:hover:-translate-y-1 hover:border-indigo-500 hover:shadow-lg">
+          <div class="w-12 h-12 rounded-xl bg-zinc-100 dark:bg-[#27272A] border border-zinc-200 dark:border-[#3F3F46] flex items-center justify-center mb-5">
+            <img src="assets/icons/icon-suspense.svg" onerror="this.onerror=null; this.src='assets/icons/icon-suspense.png';" alt="" aria-hidden="true" loading="lazy" decoding="async" width="24" height="24" class="w-6 h-6">
+          </div>
+          <h3 class="text-lg font-bold text-zinc-900 dark:text-white">Рівень напруги (1–10)</h3>
+          <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-2 leading-relaxed">Шкала 1–10 показує, наскільки напружений сюжет.</p>
+        </li>
+
+        <li class="feature-card relative flex flex-col h-full p-6 bg-white dark:bg-[#18181B] border border-zinc-200 dark:border-[#3F3F46] rounded-2xl shadow-sm dark:shadow-none transition-all duration-300 motion-safe:hover:-translate-y-1 hover:border-indigo-500 hover:shadow-lg">
+          <div class="w-12 h-12 rounded-xl bg-zinc-100 dark:bg-[#27272A] border border-zinc-200 dark:border-[#3F3F46] flex items-center justify-center mb-5">
+            <img src="assets/icons/icon-tracker.svg" onerror="this.onerror=null; this.src='assets/icons/icon-tracker.png';" alt="" aria-hidden="true" loading="lazy" decoding="async" width="24" height="24" class="w-6 h-6">
+          </div>
+          <h3 class="text-lg font-bold text-zinc-900 dark:text-white">Щоденник читання</h3>
+          <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-2 leading-relaxed">Щоденник читання та простір збережених заміток</p>
+        </li>
+
+        <li class="feature-card relative flex flex-col h-full p-6 bg-white dark:bg-[#18181B] border border-zinc-200 dark:border-[#3F3F46] rounded-2xl shadow-sm dark:shadow-none transition-all duration-300 motion-safe:hover:-translate-y-1 hover:border-indigo-500 hover:shadow-lg">
+          <div class="w-12 h-12 rounded-xl bg-zinc-100 dark:bg-[#27272A] border border-zinc-200 dark:border-[#3F3F46] flex items-center justify-center mb-5">
+            <img src="assets/icons/icon-wishlist.svg" onerror="this.onerror=null; this.src='assets/icons/icon-wishlist.png';" alt="" aria-hidden="true" loading="lazy" decoding="async" width="24" height="24" class="w-6 h-6">
+          </div>
+          <h3 class="text-lg font-bold text-zinc-900 dark:text-white">Мій вішлист</h3>
+          <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-2 leading-relaxed">Вішлист бажаного та полички у моєму просторі</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 4.1 СЕКЦІЯ: ПОПУЛЯРНІ БЕСТСЕЛЕРИ ТИЖНЯ (Swiper.js + Fancybox) -->
+    <section class="py-12 md:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" id="bestsellers" aria-labelledby="bestsellers-title">
+      <div class="mb-10 max-w-2xl">
+        <span class="inline-flex items-center gap-1 text-xs font-semibold tracking-wider uppercase text-indigo-600 dark:text-indigo-400 mb-2">
+          <span aria-hidden="true">#</span>ПІДБІРКИ ЗА НАСТРОЄМ
+        </span>
+        <h2 id="bestsellers-title" class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-white">
+          Популярні бестселери тижня
+        </h2>
+        <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-2 leading-relaxed">
+          Гортай стрілками або свайпом. Натисни на обкладинку, щоб відкрити її на весь екран і змінити масштаб. Добірка ілюстративна.
+        </p>
+      </div>
+
+      <div class="swiper books-swiper" aria-label="Слайдер бестселерів тижня">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide">
+            <article class="book-card">
+              <a class="book-cover" href="assets/covers/uve.jpg" data-fancybox="bookdrop-covers" data-type="image" data-caption="Чоловік на ім’я Уве — Фредрік Бакман · Затишок & Кава" aria-label="Відкрити обкладинку «Чоловік на ім’я Уве» на весь екран">
+                <img src="assets/covers/uve.jpg" alt="Обкладинка книги «Чоловік на ім’я Уве»" width="400" height="600" loading="lazy">
+                <span class="book-rank" aria-hidden="true">#1</span>
+              </a>
+              <div class="book-info">
+                <span class="book-mood">Затишок & Кава</span>
+                <h3 class="book-title">Чоловік на ім’я Уве</h3>
+                <p class="book-author">Фредрік Бакман</p>
+                <p class="book-tension"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Напруга: 2 із 10 · Роман</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="swiper-slide">
+            <article class="book-card">
+              <a class="book-cover" href="assets/covers/silent-patient.webp" data-fancybox="bookdrop-covers" data-type="image" data-caption="Тиха пацієнтка — Алекс Михаелідес · Психологічний трилер" aria-label="Відкрити обкладинку «Тиха пацієнтка» на весь екран">
+                <img src="assets/covers/silent-patient.webp" alt="Обкладинка книги «Тиха пацієнтка»" width="400" height="600" loading="lazy">
+                <span class="book-rank" aria-hidden="true">#2</span>
+              </a>
+              <div class="book-info">
+                <span class="book-mood">Психологічний трилер</span>
+                <h3 class="book-title">Тиха пацієнтка</h3>
+                <p class="book-author">Алекс Михаелідес</p>
+                <p class="book-tension"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Напруга: 9 із 10 · Трилер</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="swiper-slide">
+            <article class="book-card">
+              <a class="book-cover" href="assets/covers/wind-in-the-willows.webp" data-fancybox="bookdrop-covers" data-type="image" data-caption="Тінь вітру — Карлос Руїс Сафон · Містика" aria-label="Відкрити обкладинку «Тінь вітру» на весь екран">
+                <img src="assets/covers/wind-in-the-willows.webp" alt="Обкладинка книги «Тінь вітру»" width="400" height="600" loading="lazy">
+                <span class="book-rank" aria-hidden="true">#3</span>
+              </a>
+              <div class="book-info">
+                <span class="book-mood">Містика</span>
+                <h3 class="book-title">Тінь вітру</h3>
+                <p class="book-author">Карлос Руїс Сафон</p>
+                <p class="book-tension"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Напруга: 7 із 10 · Містика</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="swiper-slide">
+            <article class="book-card">
+              <a class="book-cover" href="assets/covers/dune.webp" data-fancybox="bookdrop-covers" data-type="image" data-caption="Дюна — Френк Герберт · Інтелектуальний виклик" aria-label="Відкрити обкладинку «Дюна» на весь екран">
+                <img src="assets/covers/dune.webp" alt="Обкладинка книги «Дюна»" width="400" height="600" loading="lazy">
+                <span class="book-rank" aria-hidden="true">#4</span>
+              </a>
+              <div class="book-info">
+                <span class="book-mood">Інтелектуальний виклик</span>
+                <h3 class="book-title">Дюна</h3>
+                <p class="book-author">Френк Герберт</p>
+                <p class="book-tension"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Напруга: 6 із 10 · Фантастика</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="swiper-slide">
+            <article class="book-card">
+              <a class="book-cover" href="assets/covers/pride-and-prejudice.webp" data-fancybox="bookdrop-covers" data-type="image" data-caption="Гордість і упередження — Джейн Остін · Легкий романс" aria-label="Відкрити обкладинку «Гордість і упередження» на весь екран">
+                <img src="assets/covers/pride-and-prejudice.webp" alt="Обкладинка книги «Гордість і упередження»" width="400" height="600" loading="lazy">
+                <span class="book-rank" aria-hidden="true">#5</span>
+              </a>
+              <div class="book-info">
+                <span class="book-mood">Легкий романс</span>
+                <h3 class="book-title">Гордість і упередження</h3>
+                <p class="book-author">Джейн Остін</p>
+                <p class="book-tension"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Напруга: 2 із 10 · Романс</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="swiper-slide">
+            <article class="book-card">
+              <a class="book-cover" href="assets/covers/the-shining.webp" data-fancybox="bookdrop-covers" data-type="image" data-caption="Сяйво — Стівен Кінг · Адреналін" aria-label="Відкрити обкладинку «Сяйво» на весь екран">
+                <img src="assets/covers/the-shining.webp" alt="Обкладинка книги «Сяйво»" width="400" height="600" loading="lazy">
+                <span class="book-rank" aria-hidden="true">#6</span>
+              </a>
+              <div class="book-info">
+                <span class="book-mood">Адреналін</span>
+                <h3 class="book-title">Сяйво</h3>
+                <p class="book-author">Стівен Кінг</p>
+                <p class="book-tension"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Напруга: 10 із 10 · Горор</p>
+              </div>
+            </article>
+          </div>
+
+        </div>
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-prev" role="button"
+     tabindex="0" aria-label="Попередні книги"></div>
+
+<div class="swiper-button-next" role="button"
+     tabindex="0" aria-label="Наступні книги"></div>
+      </div>
+    </section>
+
+    <!-- 5. СЕКЦІЯ: ВІДГУКИ ЧИТАЧІВ (Swiper.js v11) -->
+    <section class="py-12 md:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" id="reviews" aria-labelledby="testimonials-title">
+      <div class="mb-10 max-w-2xl">
+        <span class="inline-flex items-center gap-1 text-xs font-semibold tracking-wider uppercase text-indigo-600 dark:text-indigo-400 mb-2">
+          <span aria-hidden="true">#</span>СПІЛЬНИЙ ДОСВІД. ОСОБИСТІ ІСТОРІЇ.
+        </span>
+        <h2 id="testimonials-title" class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-white">
+          Влучна книга відчувається інакше
+        </h2>
+        <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-2 leading-relaxed">
+          Ілюстративні відгуки уявних читачів — про досвід, для якого ми створюємо BookDrop.
+        </p>
+      </div>
+
+      <div class="swiper reviews-swiper" aria-label="Слайдер відгуків читачів">
+        <div class="swiper-wrapper">
+
+          <div class="swiper-slide">
+            <article class="review-card">
+              <p class="review-stars" role="img" aria-label="Оцінка 5 з 5">
+                <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i>
+              </p>
+              <blockquote class="review-text">«Нарешті не список "треба прочитати", а книга, яку справді хочеться відкрити. Саме те, що було потрібно після довгого тижня.»</blockquote>
+              <div class="review-author">
+                <div class="review-avatar" aria-hidden="true">О</div>
+                <div><h3 class="review-name">Олена</h3><p class="review-meta">Шукала затишку — знайшла Бакмана</p></div>
+              </div>
+            </article>
+          </div>
+
+          <div class="swiper-slide">
+            <article class="review-card">
+              <p class="review-stars" role="img" aria-label="Оцінка 5 з 5">
+                <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i>
+              </p>
+              <blockquote class="review-text">«Підбір книжок за настроєм змінив мій підхід до вибору книг. Замість годин гортання списків одразу потрапляєш у настрій.»</blockquote>
+              <div class="review-author">
+                <div class="review-avatar" aria-hidden="true">Д</div>
+                <div><h3 class="review-name">Дарина</h3><p class="review-meta">Шукала натхнення на осінь</p></div>
+              </div>
+            </article>
+          </div>
+
+          <div class="swiper-slide">
+            <article class="review-card">
+              <p class="review-stars" role="img" aria-label="Оцінка 5 з 5">
+                <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i>
+              </p>
+              <blockquote class="review-text">«Шкала напруги — це геніально. Коли після роботи немає сил на складні драми, ставиш спокійний темп і отримуєш саме ту книгу.»</blockquote>
+              <div class="review-author">
+                <div class="review-avatar" aria-hidden="true">М</div>
+                <div><h3 class="review-name">Максим</h3><p class="review-meta">Шукав трилер без передбачуваного фіналу</p></div>
+              </div>
+            </article>
+          </div>
+
+          <div class="swiper-slide">
+            <article class="review-card">
+              <p class="review-stars" role="img" aria-label="Оцінка 5 з 5">
+                <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i>
+              </p>
+              <blockquote class="review-text">«Люблю, що не потрібна реєстрація. Відповіла на чотири запитання, і за десять секунд у мене вже була добірка на вихідні.»</blockquote>
+              <div class="review-author">
+                <div class="review-avatar" aria-hidden="true">І</div>
+                <div><h3 class="review-name">Ірина</h3><p class="review-meta">Планувала читання на вихідні</p></div>
+              </div>
+            </article>
+          </div>
+
+          <div class="swiper-slide">
+            <article class="review-card">
+              <p class="review-stars" role="img" aria-label="Оцінка 5 з 5">
+                <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i>
+              </p>
+              <blockquote class="review-text">«Вішлист і щоденник читання в одному місці — це те, чого мені не вистачало. Тепер нічого не губиться.»</blockquote>
+              <div class="review-author">
+                <div class="review-avatar" aria-hidden="true">А</div>
+                <div><h3 class="review-name">Андрій</h3><p class="review-meta">Веде список книжок на рік</p></div>
+              </div>
+            </article>
+          </div>
+
+          <div class="swiper-slide">
+            <article class="review-card">
+              <p class="review-stars" role="img" aria-label="Оцінка 5 з 5">
+                <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i>
+              </p>
+              <blockquote class="review-text">«Підбірка без спойлерів — це окрема радість. Отримала фентезі, про яке нічого не знала, і прочитала за два вечори.»</blockquote>
+              <div class="review-author">
+                <div class="review-avatar" aria-hidden="true">С</div>
+                <div><h3 class="review-name">Софія</h3><p class="review-meta">Шукала нове фентезі</p></div>
+              </div>
+            </article>
+          </div>
+
+        </div>
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-prev" role="button"
+     tabindex="0" aria-label="Попередній відгук"></div>
+
+<div class="swiper-button-next" role="button"
+     tabindex="0" aria-label="Наступний відгук"></div>
+      </div>
+    </section>
+
+    <section id="blind-date" class="home-feature blind-date" aria-labelledby="blind-date-title">
+      <div class="home-feature-intro">
+        <p class="home-feature-kicker" lang="en">Blind Date with a Book</p>
+        <h2 id="blind-date-title">Побачення з книгою наосліп</h2>
+        <p>Не суди книгу за обкладинкою. Іноді найкращі історії знаходять нас випадково.</p>
+      </div>
+      <p id="blind-status" role="status">Готуємо загадкові книги…</p>
+      <ol id="blind-choices" class="blind-choices" aria-label="Загадкові книги" hidden></ol>
+      <article id="blind-reveal" class="blind-reveal" aria-labelledby="blind-book-title" hidden></article>
+      <noscript><p>Увімкни JavaScript, щоб відкрити загадкову книгу.</p></noscript>
+    </section>
+
+    <section class="home-feature home-universe" aria-labelledby="home-universe-title">
+      <div class="home-feature-intro">
+        <h2 id="home-universe-title">Книжковий всесвіт</h2>
+        <p>Досліджуй зв’язки на карті книг і порівнюй жанри, настрої та тропи в <span lang="en">Book DNA</span>.</p>
+        <a class="home-feature-action" href="universe.html">Дослідити книжковий всесвіт <span aria-hidden="true">↗</span></a>
+      </div>
+      <svg class="home-constellation" viewBox="0 0 352 142" fill="none" aria-hidden="true">
+        <g stroke="currentColor" opacity=".32">
+          <path d="M23 102 78 48l62 67 62-72 66 49 59-72M78 48l102-22 22 17m-62 72 128-23M180 26l147-6"/>
+          <path d="M26 26v10m-5-5h10m292 89v10m-5-5h10M119 18v10m-5-5h10"/>
+        </g>
+        <path class="constellation-trace" d="M23 102 78 48l62 67 62-72 66 49 59-72" pathLength="256" stroke="currentColor" stroke-width="1.6"/>
+        <g class="constellation-nodes" fill="currentColor">
+          <circle cx="23" cy="102" r="2.5"/><circle cx="78" cy="48" r="4"/><circle cx="140" cy="115" r="3"/>
+          <circle cx="180" cy="26" r="2"/><circle cx="268" cy="92" r="3.5"/><circle cx="327" cy="20" r="3"/>
+        </g>
+        <circle cx="202" cy="43" r="19" stroke="currentColor" opacity=".35"/>
+        <path d="M202 37c-3-2-6-2-9-1v12c3-1 6-1 9 1 3-2 6-2 9-1V36c-3-1-6-1-9 1Zm0 0v12" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+      </svg>
+    </section>
+
+    <!-- ========================================================================
+         6. МЕДІА-ХАБ: ВІДЕО ТА ГЛОБАЛЬНИЙ ПРОСТІР (ЕТАП 7)
+         ======================================================================== -->
+    <section class="media-section py-12 md:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" id="media-hub" aria-labelledby="media-title">
+      <div class="mb-10 max-w-2xl">
+        <span class="inline-flex items-center gap-1 text-xs font-semibold tracking-wider uppercase text-indigo-600 dark:text-indigo-400 mb-2">
+          <span aria-hidden="true">#</span>АТМОСФЕРА ТА ГЛОБАЛЬНИЙ ПРОСТІР
+        </span>
+        <h2 id="media-title" class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-white">
+          Поринь у читацький вайб разом із нами
+        </h2>
+        <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-2 leading-relaxed">
+          Переглянь наш короткий маніфест усвідомленого читання та відвідай головне книжкове сховище планети.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+
+        <!-- 1. Вбудоване YouTube відео -->
+        <article class="media-card flex flex-col p-5 sm:p-6 bg-white dark:bg-[#18181B] border border-zinc-200 dark:border-[#3F3F46] rounded-2xl shadow-sm dark:shadow-none transition-colors duration-300">
+          <div class="mb-4">
+            <h3 class="text-lg font-bold text-zinc-900 dark:text-white flex items-center gap-2">
+              <i class="fa-brands fa-youtube text-rose-500 text-xl" aria-hidden="true"></i>
+              Маніфест #DropEverything
+            </h3>
+            <p class="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 mt-1">
+              Атмосферний погляд на спокійне читання та пошук свого книжкового вайбу.
+            </p>
+          </div>
+
+          <!-- Адаптивний контейнер відео (aspect-ratio: 16/9, CLS = 0) -->
+          <div class="video-container relative w-full aspect-video overflow-hidden rounded-xl bg-zinc-900 shadow-md">
+            <iframe
+              class="absolute inset-0 w-full h-full border-0"
+              src="https://www.youtube-nocookie.com/embed/tIMtzkZ93gg?si=fkgnzEaC9cWBRZfl"
+              title="BookDrop: Відео-маніфест про спокійне читання та пошук свого вайбу"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </article>
+
+        <!-- 2. Вбудована інтерактивна карта (Бібліотека Конгресу) -->
+        <article class="media-card flex flex-col p-5 sm:p-6 bg-white dark:bg-[#18181B] border border-zinc-200 dark:border-[#3F3F46] rounded-2xl shadow-sm dark:shadow-none transition-colors duration-300">
+          <div class="mb-4">
+            <h3 class="text-lg font-bold text-zinc-900 dark:text-white flex items-center gap-2">
+              <i class="fa-solid fa-location-dot text-indigo-500 text-lg" aria-hidden="true"></i>
+              Бібліотека Конгресу (Найбільша бібліотека у світі)
+            </h3>
+            <p class="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 mt-1">
+              101 Independence Ave SE, Washington, DC, США.
+            </p>
+          </div>
+
+          <!-- Адаптивний контейнер Google Maps (aspect-ratio: 16/9) -->
+          <div class="map-container relative w-full aspect-video overflow-hidden rounded-xl bg-zinc-200 dark:bg-zinc-800 shadow-md">
+            <iframe
+              class="absolute inset-0 w-full h-full border-0"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3105.1506190867493!2d-77.00516102346985!3d38.88868697172387!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89b7b82f8fee8ba3%3A0x68cd8a67edee3ecd!2sLibrary%20of%20Congress!5e0!3m2!1suk!2sua!4v1700000000000!5m2!1suk!2sua"
+              title="Інтерактивна Google-карта розташування Бібліотеки Конгресу США"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 7. СЕКЦІЯ: ФІНАЛЬНИЙ СТА-БАНЕР -->
+    <section class="final-cta-section container" aria-labelledby="cta-title">
+      <div class="cta-banner">
+        <i class="fa-solid fa-wand-magic-sparkles cta-sparkle" aria-hidden="true"></i>
+        <h2 id="cta-title" class="cta-title">Твоя наступна історія вже чекає.</h2>
+        <p class="cta-desc">Не шукай ідеальну книгу для всіх. Знайди ту, що стане твоєю — тут і зараз.</p>
+        <a href="#matcher" class="btn btn-primary cta-btn">
+          Знайти книгу під настрій <i class="fa-solid fa-arrow-right icon-btn" aria-hidden="true"></i>
+        </a>
+        <small class="cta-note">Відповідай лише на ті запитання, які для тебе важливі.</small>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       8. ПІДВАЛ САЙТУ (FOOTER)
+       ======================================================================== -->
+  <footer class="site-footer bg-zinc-100 dark:bg-[#18181B] border-t border-zinc-200 dark:border-[#3F3F46] py-12 text-sm text-zinc-600 dark:text-zinc-400 transition-colors duration-300">
+    <div class="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 footer-container flex flex-col md:flex-row justify-between gap-8">
+      <div class="footer-brand max-w-xs space-y-2">
+        <a href="index.html" class="logo flex items-center gap-1.5 text-zinc-900 dark:text-white font-bold text-xl">
+          <span class="font-display">BookDrop<span class="text-indigo-600 dark:text-indigo-500">.</span></span>
+        </a>
+        <p class="footer-tagline text-xs text-zinc-600 dark:text-zinc-400">Хороші історії знаходять тебе. У правильний момент.</p>
+       <small class="copyright text-zinc-600 dark:text-zinc-400 text-xs">© BookDrop.</small>
+      </div>
+
+      <nav class="footer-nav" aria-label="Навігація у підвалі">
+        <ul class="flex flex-col space-y-2.5 text-sm font-medium">
+          <li>
+            <a href="index.html" class="group inline-flex items-center gap-1.5 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-all duration-200 hover:translate-x-1.5 py-1" aria-current="page">
+              <span class="group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">Головна</span>
+              <i class="fa-solid fa-arrow-right text-[11px] text-indigo-600 dark:text-indigo-400 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200" aria-hidden="true"></i>
+            </a>
+          </li>
+          <li>
+            <a href="about.html" class="group inline-flex items-center gap-1.5 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-all duration-200 hover:translate-x-1.5 py-1">
+              <span class="group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">Про нас</span>
+              <i class="fa-solid fa-arrow-right text-[11px] text-indigo-600 dark:text-indigo-400 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200" aria-hidden="true"></i>
+            </a>
+          </li>
+          <li>
+            <a href="tracker.html" class="group inline-flex items-center gap-1.5 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-all duration-200 hover:translate-x-1.5 py-1">
+              <span class="group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">Мій простір</span>
+              <i class="fa-solid fa-arrow-right text-[11px] text-indigo-600 dark:text-indigo-400 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200" aria-hidden="true"></i>
+            </a>
+          </li>
+          <li>
+            <a href="community.html" class="group inline-flex items-center gap-1.5 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-all duration-200 hover:translate-x-1.5 py-1">
+              <span class="group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">Спільнота</span>
+              <i class="fa-solid fa-arrow-right text-[11px] text-indigo-600 dark:text-indigo-400 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200" aria-hidden="true"></i>
+            </a>
+          </li>
+          <li><a href="universe.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Книжковий всесвіт</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-social">
+        <ul class="footer-links">
+          <li>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="link-accent inline-flex items-center gap-1.5 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors" aria-label="Instagram">
+              <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+              <span lang="en">Instagram</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-xs" aria-hidden="true"></i>
+            </a>
+          </li>
+          <li><a href="community.html" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Контакти</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-privacy">
+        <div class="privacy-box p-3.5 rounded-xl border border-zinc-300 dark:border-[#3F3F46] bg-white dark:bg-[#27272A]/70 flex items-start gap-3 transition-colors">
+          <i class="fa-solid fa-circle-info text-indigo-500 text-sm mt-0.5" aria-hidden="true"></i>
+          <div>
+            <p class="font-medium text-zinc-900 dark:text-white text-xs">Дані зберігаються локально у твоєму браузері</p>
+            <p class="text-zinc-500 dark:text-zinc-400 text-[11px]">Без реєстрації та трекінгу (localStorage)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

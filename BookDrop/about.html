@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="uk" class="dark scroll-smooth" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Познайомся з BookMatch, Книжковим всесвітом, Book DNA, щоденними загадковими книгами та читацьким простором BookDrop.">
+  <title>Про нас — BookDrop.</title>
+
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+<link rel="stylesheet" href="css/tailwind.min.css">
+  
+  <!-- Запобігання мерехтінню теми перед завантаженням DOM -->
+  <script>
+    (() => {
+      try {
+        const savedTheme = localStorage.getItem('bookdrop-theme') || localStorage.getItem('theme');
+        if (savedTheme === 'light') {
+          document.documentElement.classList.remove('dark');
+          document.documentElement.setAttribute('data-theme', 'light');
+        } else {
+          document.documentElement.classList.add('dark');
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/books.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/page-ui.js" defer></script>
+  <style>
+    /* Сторінка «Про нас»: лише локальні доповнення */
+    .about-glow {
+      background:
+        radial-gradient(60% 50% at 50% 0%, rgba(99, 102, 241, 0.22) 0%, rgba(18, 18, 18, 0) 70%);
+    }
+    .about-cta { background: radial-gradient(circle at center, #e0e7ff 0%, #ffffff 100%); }
+    .dark .about-cta { background: radial-gradient(circle at center, #1E1B4B 0%, #18181B 100%); }
+    details.faq > summary { list-style: none; cursor: pointer; }
+    details.faq > summary::-webkit-details-marker { display: none; }
+    details.faq[open] .faq-icon { transform: rotate(45deg); }
+    .faq-icon { transition: transform .2s ease; }
+    .about-modules { width: min(100% - 2rem, 63rem); margin: 0 auto; padding-block: clamp(2rem, 5vw, 4rem); scroll-margin-top: var(--header-height); }
+    .about-modules h2 { font-size: clamp(1.7rem, 4vw, 3rem); letter-spacing: -.04em; margin-bottom: 1.4rem; }
+    .about-module-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; }
+    .about-module { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: .7rem; padding-block: 1.3rem; border-top: 1px solid var(--color-border-default); }
+    .about-module i { margin-top: .35rem; color: var(--color-accent-light); }
+    .about-module h3 { font-size: 1.2rem; }
+    .about-module p { margin-top: .25rem; font-size: .88rem; color: var(--color-text-secondary); }
+    .about-module a { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; color: var(--color-accent-light); font-weight: 700; text-decoration: underline; text-underline-offset: .25em; }
+    @media (max-width: 680px) { .about-module-list { grid-template-columns: minmax(0, 1fr); } }
+    @media (prefers-reduced-motion: reduce) { .faq-icon { transition: none; } }
+  </style>
+</head>
+<body class="bg-zinc-50 dark:bg-[#121212] text-zinc-900 dark:text-[#F9FAFB] font-sans antialiased selection:bg-indigo-600 selection:text-white">
+
+  <!-- WCAG Skip Link -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-indigo-600 focus:text-white focus:rounded-lg">
+    Перейти до основного вмісту
+  </a>
+
+  <!-- НАВІГАЦІЙНА ШАПКА -->
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="index.html" class="logo site-header-logo" aria-label="BookDrop. — на головну сторінку">
+        <svg class="logo-b-icon w-7 h-6" viewBox="0 0 28 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M2 5h16c1.1 0 2 .9 2 2s-.9 2-2 2H2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M5 7h10" stroke="#6366F1" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M2 11h18c1.1 0 2 .9 2 2s-.9 2-2 2H2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M5 13h12" stroke="#6366F1" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M2 17h16c1.1 0 2 .9 2 2s-.9 2-2 2H2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M5 19h10" stroke="#6366F1" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span class="logo-text">ookDrop<span class="logo-dot">.</span></span>
+      </a>
+      <nav class="site-desktop-nav" aria-label="Головна навігація">
+        <ul class="site-nav-list">
+          <li><a href="index.html">Головна</a></li>
+          <li><a href="universe.html">Книжковий всесвіт</a></li>
+          <li><a href="tracker.html">Мій простір</a></li>
+          <li><a href="community.html">Спільнота</a></li>
+          <li><a href="about.html" aria-current="page">Про нас</a></li>
+        </ul>
+      </nav>
+      <div class="site-header-actions">
+        <button type="button" data-theme-toggle class="btn-theme site-header-control" aria-label="Перемкнути тему сайту">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/></svg>
+        </button>
+        <a href="tracker.html#wishlist" class="wishlist-badge site-header-control" aria-label="Перейти у вішлист">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 9.1c0 3.5-5.3 7.6-8.8 10-3.5-2.4-8.8-6.5-8.8-10a4.6 4.6 0 0 1 8.8-1.9 4.6 4.6 0 0 1 8.8 1.9Z"/></svg>
+          <span class="wishlist-count" aria-hidden="true">0</span>
+        </a>
+        <a href="index.html#matcher" class="site-header-cta">Підібрати книгу</a>
+        <button type="button" id="mobile-menu-btn" class="btn-theme site-header-control" aria-label="Відкрити головне меню" aria-expanded="false" aria-controls="mobile-menu">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="site-menu-open" d="M4 6h16M4 12h16M4 18h16"/><path class="site-menu-close" d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-menu" class="site-mobile-nav hidden" aria-label="Мобільна навігація">
+      <ul class="site-nav-list">
+        <li><a href="index.html">Головна</a></li>
+        <li><a href="universe.html">Книжковий всесвіт</a></li>
+        <li><a href="tracker.html">Мій простір</a></li>
+        <li><a href="community.html">Спільнота</a></li>
+        <li><a href="about.html" aria-current="page">Про нас</a></li>
+      </ul>
+      <a href="index.html#matcher" class="site-header-cta">Підібрати книгу</a>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+
+    <!-- 1. HERO -->
+    <section class="about-glow">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-14 md:pt-24 md:pb-20 text-center">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-zinc-200 dark:border-[#3F3F46] bg-white dark:bg-[#18181B] text-xs font-semibold text-indigo-700 dark:text-indigo-400">
+          <i class="fa-solid fa-book-open text-[11px]"></i> #АнтиНечитун
+        </span>
+        <h1 class="mt-6 text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-zinc-900 dark:text-white font-display leading-[1.1]">
+          Знайди наступну улюблену книгу
+        </h1>
+        <p class="mt-6 max-w-2xl mx-auto text-base sm:text-lg text-zinc-700 dark:text-zinc-300 leading-relaxed">
+          Підбери книгу під свій настрій, простеж зв’язки між історіями й збережи те, що хочеться прочитати.
+        </p>
+        <div class="mt-9 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+          <a href="index.html#matcher" class="inline-flex items-center justify-center min-h-[48px] px-7 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition-colors">
+            Підібрати книгу <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+          </a>
+          <a href="#how" class="inline-flex items-center justify-center min-h-[48px] px-7 rounded-lg border border-zinc-200 dark:border-[#3F3F46] bg-white dark:bg-[#18181B] hover:bg-zinc-100 dark:hover:bg-[#27272A] text-zinc-800 dark:text-zinc-200 font-semibold text-sm transition-colors">
+            Можливості BookDrop
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="about-modules" aria-labelledby="about-modules-title">
+      <h2 id="about-modules-title">Що можна робити в BookDrop</h2>
+      <div class="about-module-list">
+        <article class="about-module">
+          <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+          <div>
+            <h3>BookMatch</h3>
+            <p>Шість запитань про настрій, жанр, сюжетні мотиви, темп, напругу й обсяг. Залежно від відповідей ти отримаєш до чотирьох рекомендацій. Якщо збігів немає, можна змінити умови.</p>
+            <a href="index.html#matcher">Відкрити квіз <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="about-module">
+          <i class="fa-solid fa-diagram-project" aria-hidden="true"></i>
+          <div>
+            <h3>Книжковий всесвіт</h3>
+            <p>Шукай книги на інтерактивній карті за назвою, автором або настроєм. Вибери вершину, щоб побачити пов’язані книжки й причину зв’язку.</p>
+            <a href="universe.html">Дослідити карту <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="about-module">
+          <i class="fa-solid fa-code-compare" aria-hidden="true"></i>
+          <div>
+            <h3>Book DNA</h3>
+            <p>Знайди дві книги за назвою чи автором або додай їх із карти. Порівняй жанри, мотиви й темп за спільною шкалою.</p>
+            <a href="universe.html#book-dna">Порівняти книги <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="about-module">
+          <i class="fa-solid fa-gift" aria-hidden="true"></i>
+          <div>
+            <h3>Побачення з книгою наосліп</h3>
+            <p>Обери одну з трьох щоденних загадкових книг за підказками й розпакуй її, щоб побачити назву та обкладинку.</p>
+            <a href="index.html#blind-date">Вибрати загадкову книгу <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="about-module">
+          <i class="fa-solid fa-book-bookmark" aria-hidden="true"></i>
+          <div>
+            <h3>Мій простір</h3>
+            <p>Збирай вішлист і відстежуй читання. Прочитані книги й книжки в процесі читання рахуються окремо.</p>
+            <a href="tracker.html">Відкрити мій простір <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="about-module">
+          <i class="fa-solid fa-comments" aria-hidden="true"></i>
+          <div>
+            <h3>Спільнота</h3>
+            <p>Простір для локальних читацьких активностей із демонстраційними клубами, обговореннями й голосуванням. Твої дії зберігаються в цьому браузері.</p>
+            <a href="community.html">Переглянути активності <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. ПРИВАТНІСТЬ -->
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-4 md:py-8">
+      <div class="p-7 sm:p-9 rounded-2xl bg-white dark:bg-[#18181B] border border-zinc-200 dark:border-[#3F3F46] flex flex-col md:flex-row gap-6 md:gap-10 items-start">
+        <div class="md:w-1/3">
+          <h2 class="text-2xl font-bold text-zinc-900 dark:text-white font-display">Твої дані лишаються в браузері</h2>
+        </div>
+        <div class="md:w-2/3 space-y-3 text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+          <p>
+            Щоденник читання, відповіді BookMatch і вішлист зберігаються безпосередньо у вашому браузері, у сховищі
+            <span class="text-emerald-700 dark:text-emerald-400 font-mono text-xs px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-500/30">localStorage</span>.
+            Ми не надсилаємо їх на сервер і не бачимо, що ти читаєш.
+          </p>
+          <p>
+            Щоб не втратити записи, не очищуй дані сайту в налаштуваннях браузера. На іншому пристрої вони не з'являться.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FAQ -->
+    <section class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+      <h2 class="text-3xl font-bold text-zinc-900 dark:text-white font-display text-center">Часті запитання</h2>
+      <div class="mt-8 space-y-3">
+        <details class="faq group rounded-xl bg-white dark:bg-[#18181B] border border-zinc-200 dark:border-[#3F3F46] px-5 py-4">
+          <summary class="flex items-center justify-between gap-4 font-semibold text-zinc-900 dark:text-white min-h-[44px]">
+            Чи потрібна реєстрація?
+            <i class="fa-solid fa-plus faq-icon text-indigo-700 dark:text-indigo-400 text-sm"></i>
+          </summary>
+          <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">Ні. Усе працює одразу, без акаунта, пошти й паролів.</p>
+        </details>
+        <details class="faq group rounded-xl bg-white dark:bg-[#18181B] border border-zinc-200 dark:border-[#3F3F46] px-5 py-4">
+          <summary class="flex items-center justify-between gap-4 font-semibold text-zinc-900 dark:text-white min-h-[44px]">
+            Як BookDrop обирає книги?
+            <i class="fa-solid fa-plus faq-icon text-indigo-700 dark:text-indigo-400 text-sm"></i>
+          </summary>
+          <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">BookMatch порівнює відповіді з даними каталогу. Обраний жанр є обмеженням, а решта вподобань впливає на рейтинг. Показуємо від нуля до чотирьох рекомендацій.</p>
+        </details>
+        <details class="faq group rounded-xl bg-white dark:bg-[#18181B] border border-zinc-200 dark:border-[#3F3F46] px-5 py-4">
+          <summary class="flex items-center justify-between gap-4 font-semibold text-zinc-900 dark:text-white min-h-[44px]">
+            Чи будуть спойлери?
+            <i class="fa-solid fa-plus faq-icon text-indigo-700 dark:text-indigo-400 text-sm"></i>
+          </summary>
+          <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">Ні. Опис розповідає про початок історії, а не про розв'язку.</p>
+        </details>
+        <details class="faq group rounded-xl bg-white dark:bg-[#18181B] border border-zinc-200 dark:border-[#3F3F46] px-5 py-4">
+          <summary class="flex items-center justify-between gap-4 font-semibold text-zinc-900 dark:text-white min-h-[44px]">
+            Чому зникли мої записи?
+            <i class="fa-solid fa-plus faq-icon text-indigo-700 dark:text-indigo-400 text-sm"></i>
+          </summary>
+          <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">Дані зберігаються у браузері, тому очищення історії та даних сайту, а також інший браузер чи пристрій дають порожній простір.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- 7. CTA -->
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 md:pb-24">
+      <div class="about-cta relative overflow-hidden rounded-3xl border border-indigo-200 dark:border-indigo-900 px-6 py-12 sm:py-14 text-center" >
+        <h2 class="text-3xl sm:text-4xl font-bold text-zinc-900 dark:text-white font-display">Хочеш обрати наступну книгу?</h2>
+        <p class="mt-3 max-w-xl mx-auto text-sm sm:text-base text-zinc-600 dark:text-zinc-400">Почни BookMatch і обери те, що важливо для твого читання.</p>
+        <a href="index.html#matcher" class="mt-7 inline-flex items-center justify-center min-h-[48px] px-8 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition-colors">
+          Підібрати книгу <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- НАВІГАЦІЙНИЙ ПІДВАЛ -->
+  <footer class="site-footer bg-white dark:bg-[#18181B] border-t border-zinc-200 dark:border-[#3F3F46] py-12 text-sm text-zinc-600 dark:text-zinc-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-12 gap-10">
+
+      <div class="col-span-2 md:col-span-4 space-y-3">
+        <a href="index.html" class="inline-flex items-center gap-0 text-zinc-900 dark:text-white font-bold text-xl" aria-label="BookDrop — на головну">
+          <svg class="w-7 h-6 shrink-0 -mr-[5px]" viewBox="0 0 28 24" fill="none" aria-hidden="true">
+            <path d="M2 5h16c1.1 0 2 .9 2 2s-.9 2-2 2H2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M5 7h10" stroke="#818CF8" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M2 11h18c1.1 0 2 .9 2 2s-.9 2-2 2H2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M5 13h12" stroke="#818CF8" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M2 17h16c1.1 0 2 .9 2 2s-.9 2-2 2H2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M5 19h10" stroke="#818CF8" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span class="font-display">ookDrop<span class="text-indigo-500">.</span></span>
+        </a>
+        <p class="text-xs text-zinc-600 dark:text-zinc-400 max-w-xs">Хороші історії знаходять вас. У правильний момент.</p>
+        <small class="block text-zinc-600 dark:text-zinc-400 text-xs">© 2026 BookDrop.</small>
+      </div>
+
+      <nav class="md:col-span-2" aria-label="Навігація у підвалі">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-3">Сторінки</h2>
+        <ul class="flex flex-col space-y-2.5 font-medium">
+          <li><a href="index.html" class="hover:text-zinc-900 dark:hover:text-white transition-colors">Головна</a></li>
+          <li><a href="about.html" class="text-indigo-700 dark:text-indigo-400" aria-current="page">Про нас</a></li>
+          <li><a href="tracker.html" class="hover:text-zinc-900 dark:hover:text-white transition-colors">Мій простір</a></li>
+          <li><a href="community.html" class="hover:text-zinc-900 dark:hover:text-white transition-colors">Спільнота</a></li>
+          <li><a href="universe.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Книжковий всесвіт</a></li>
+        </ul>
+      </nav>
+
+      <div class="md:col-span-2">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-3">Зв'язок</h2>
+        <ul class="flex flex-col space-y-2.5 font-medium">
+          <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-indigo-700 dark:hover:text-indigo-400 transition-colors"><i class="fa-brands fa-instagram"></i> Instagram <span class="sr-only">(відкриється в новій вкладці)</span><span aria-hidden="true">↗</span></a></li>
+          <li><a href="community.html" class="hover:text-indigo-700 dark:hover:text-indigo-400 transition-colors">Контакти</a></li>
+        </ul>
+      </div>
+
+      <div class="col-span-2 md:col-span-4">
+        <div class="p-3.5 rounded-xl border border-zinc-200 dark:border-[#3F3F46] bg-zinc-100/70 dark:bg-[#27272A]/70 flex items-start gap-3">
+          <i class="fa-solid fa-circle-info text-indigo-700 dark:text-indigo-400 text-sm mt-0.5"></i>
+          <div>
+            <p class="font-medium text-zinc-900 dark:text-white text-xs">Дані зберігаються локально у вашому браузері</p>
+            <p class="text-zinc-600 dark:text-zinc-400 text-[11px]">Без реєстрації та трекінгу (localStorage)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

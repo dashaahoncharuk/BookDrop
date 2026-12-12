@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html><head>
+  <meta charset="utf-8">
+  <meta name="kombai-design-canvas" content="true">
+  
+  
+  
+  
+  
+  
+  <style>html, body { margin: 0; padding: 0; } #root { display: contents; }</style>
+</head><body>
+  <div id="root"><style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css');
+
+:root{
+  color-scheme: dark;
+  --bg:#121212; --surface:#18181B; --raised:#27272A;
+  --border:#3F3F46; --border-subtle:#27272A;
+  --text:#F9FAFB; --text-secondary:#D4D4D8; --muted:#A1A1AA;
+  --accent:#818CF8; --accent-strong:#4F46E5; --accent-violet:#6366F1;
+  --mint:#34D399; --mint-bg:rgba(52,211,153,.12);
+  --track:#27272A; --panel-shadow:none;
+  --radius-sm:8px; --radius-md:12px; --radius-lg:16px;
+  --ease:cubic-bezier(.4,0,.2,1);
+}
+:root[data-theme="light"]{
+  color-scheme: light;
+  --bg:#F9FAFB; --surface:#FFFFFF; --raised:#F3F4F6;
+  --border:#D4D4D8; --border-subtle:#E4E4E7;
+  --text:#18181B; --text-secondary:#52525B; --muted:#52525B;
+  --accent:#4F46E5; --accent-strong:#4F46E5; --accent-violet:#6366F1;
+  --mint:#047857; --mint-bg:#ECFDF5;
+  --track:#E4E4E7; --panel-shadow:0 1px 2px rgba(24,24,27,.05);
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;transition:background-color .25s var(--ease),color .25s var(--ease)}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:'Raleway',system-ui,sans-serif}
+h3{font-family:'Inter',system-ui,sans-serif}
+ul{list-style:none;margin:0;padding:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid #6366F1;outline-offset:3px}
+
+/* Header — same chrome as the rest of BookDrop */
+.site-header{position:sticky;top:0;z-index:50;background:color-mix(in srgb, var(--bg) 90%, transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.site-header__inner{max-width:1280px;margin:0 auto;padding:0 32px;height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:2px;color:var(--text)}
+.logo svg{width:28px;height:24px;flex-shrink:0}
+.logo-text{font-family:'Raleway',sans-serif;font-size:20px;font-weight:700;letter-spacing:-.5px}
+.logo-dot{color:var(--accent-violet)}
+.main-nav ul{display:flex;align-items:center;gap:26px;font-size:15px;font-weight:500}
+.nav-link{display:inline-flex;align-items:center;height:72px;color:var(--muted);border-bottom:2px solid transparent;transition:color .2s var(--ease),border-color .2s var(--ease)}
+.nav-link:hover{color:var(--text)}
+.nav-link.is-active{color:var(--text);border-bottom-color:var(--accent-violet)}
+.header-actions{display:flex;align-items:center;gap:10px}
+.icon-btn{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--raised);color:var(--text);transition:border-color .2s var(--ease)}
+.icon-btn:hover{border-color:var(--accent)}
+.wishlist-badge{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 12px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--raised);transition:border-color .2s var(--ease)}
+.wishlist-badge:hover{border-color:var(--accent)}
+.wishlist-badge i{color:var(--accent-violet);font-size:14px}
+.wishlist-count{font-size:12px;font-weight:600;line-height:1;padding:3px 7px;border-radius:999px;background:var(--accent-strong);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:var(--radius-sm);font-size:14px;font-weight:600;transition:background-color .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease)}
+.btn-primary{background:var(--accent-strong);color:#fff}
+.btn-primary:hover{background:#4338CA}
+.btn-outline{border:1px solid var(--border);background:var(--raised);color:var(--text)}
+.btn-outline:hover{border-color:var(--accent-violet)}
+
+.page{max-width:1280px;margin:0 auto;padding:44px 32px 72px}
+.page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin-bottom:28px}
+.page-title{font-size:clamp(32px,4vw,42px);font-weight:700;letter-spacing:-1.2px;line-height:1.15}
+.page-lede{color:var(--muted);font-size:16px;margin-top:8px;max-width:560px}
+.storage-note{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);padding-top:10px}
+.storage-note i{color:var(--accent);font-size:13px}
+
+/* Overview */
+.overview{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:20px;align-items:stretch}
+.stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stat{position:relative;display:flex;flex-direction:column;gap:2px;height:100%;padding:16px 18px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface);transition:transform .25s var(--ease),border-color .25s var(--ease),box-shadow .25s var(--ease)}
+.stat:hover{transform:translateY(-3px);border-color:var(--accent-violet);box-shadow:0 12px 26px -20px rgba(99,102,241,.85)}
+.stat-icon{position:absolute;top:14px;right:14px;width:30px;height:30px;display:grid;place-items:center;border-radius:8px;background:var(--raised);color:var(--accent);font-size:13px;transition:color .2s var(--ease)}
+.stat:hover .stat-icon{color:var(--accent-violet)}
+.stat-value{font-family:'Raleway',sans-serif;font-size:30px;font-weight:700;letter-spacing:-.8px;color:var(--accent);font-variant-numeric:tabular-nums}
+.stat-label{font-size:13px;color:var(--muted)}
+.stat-extra{font-size:11px;color:var(--muted);margin-top:6px}
+.stat-extra b{color:var(--text-secondary);font-weight:600}
+
+.chart-panel{padding:18px 20px;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--surface);box-shadow:var(--panel-shadow);display:flex;flex-direction:column}
+.chart-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.chart-title{font-size:17px;font-weight:700;letter-spacing:-.2px}
+.chart-range{font-size:12px;color:var(--muted);margin-top:2px}
+.chart-total{text-align:right;line-height:1.1}
+.chart-total strong{display:block;font-family:'Raleway',sans-serif;font-size:22px;font-weight:700;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.chart-total span{font-size:11px;color:var(--muted)}
+.chart-bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-top:16px;flex:1;align-items:end}
+.chart-col{display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.chart-value{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.chart-track{width:100%;height:96px;display:flex;align-items:flex-end;border-radius:6px;background:transparent;border-bottom:1px solid var(--border-subtle)}
+.chart-fill{display:block;width:100%;border-radius:6px;background:var(--accent-violet);transform:scaleY(0);transform-origin:bottom;transition:transform .65s var(--ease)}
+.chart-fill.is-today{background:var(--accent)}
+.is-in .chart-fill{transform:scaleY(1)}
+.chart-day{font-size:11px;color:var(--muted)}
+.chart-col.is-today .chart-day{color:var(--accent);font-weight:600}
+.chart-legend{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding-top:10px;border-top:1px solid var(--border-subtle);font-size:11px;color:var(--muted)}
+
+/* Section pills */
+.section-nav{position:sticky;top:72px;z-index:30;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:24px -32px 0;padding:10px 32px;background:color-mix(in srgb, var(--bg) 94%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border-subtle)}
+.nav-pill{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border:1px solid var(--border);border-radius:999px;background:var(--surface);font-size:13px;font-weight:600;color:var(--text-secondary);transition:background-color .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),transform .2s var(--ease)}
+.nav-pill i{font-size:12px;color:var(--muted);transition:color .2s var(--ease)}
+.nav-pill:hover{border-color:var(--accent-violet);color:var(--text);transform:translateY(-1px)}
+.nav-pill:hover i{color:var(--accent-violet)}
+.nav-pill.is-active{background:var(--accent-strong);border-color:var(--accent-strong);color:#fff}
+.nav-pill.is-active i{color:#fff}
+.pill-count{font-size:11px;font-weight:600;padding:2px 6px;border-radius:999px;background:var(--raised);color:var(--text-secondary)}
+.nav-pill.is-active .pill-count{background:rgba(255,255,255,.18);color:#fff}
+.nav-pill--ghost{margin-left:auto;border-style:dashed;background:transparent;color:var(--accent)}
+.nav-pill--ghost i{color:var(--accent)}
+
+.section{padding-top:32px;scroll-margin-top:130px}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:4px}
+.section-title{font-size:24px;font-weight:700;letter-spacing:-.5px}
+.section-count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.section-hint{font-size:13px;color:var(--muted);margin-bottom:14px}
+
+/* Journal */
+.journal-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:start}
+.journal-list{border-top:1px solid var(--border)}
+.journal-row{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1px solid var(--border)}
+.journal-cover{overflow:hidden;border-radius:6px;background:var(--raised)}
+.journal-cover img{width:56px;aspect-ratio:2/3;object-fit:cover;transition:transform .4s var(--ease)}
+.journal-row:hover .journal-cover img{transform:translateY(-3px) scale(1.03)}
+.journal-body{display:grid;grid-template-columns:minmax(0,1fr) 188px;gap:18px;align-items:start}
+.journal-title{font-size:17px;font-weight:600;line-height:1.3;letter-spacing:-.2px}
+.journal-title a:hover{text-decoration:underline;text-underline-offset:3px}
+.journal-author{font-size:13px;color:var(--muted);margin-top:3px}
+.progress-line{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;font-size:12px;color:var(--text-secondary);font-variant-numeric:tabular-nums}
+.progress-line .pct{color:var(--accent);font-weight:600}
+.progress-track{height:6px;margin-top:6px;border-radius:999px;background:var(--track);overflow:hidden}
+.progress-track i{display:block;height:100%;border-radius:999px;background:var(--accent-violet);transition:width .5s var(--ease)}
+.badge-done{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:3px 9px;border-radius:999px;background:var(--mint-bg);color:var(--mint);font-size:11px;font-weight:600}
+.progress-editor{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.progress-field{display:grid;gap:4px}
+.progress-field span{font-size:11px;color:var(--muted);font-weight:500}
+.progress-field input{width:100%;height:36px;padding:0 9px;border:1px solid var(--border);border-radius:7px;background:var(--surface);color:var(--text);font:inherit;font-size:14px;font-variant-numeric:tabular-nums;transition:border-color .2s var(--ease)}
+.progress-field input:focus-visible{border-color:var(--accent-violet);outline:2px solid color-mix(in srgb,var(--accent-violet) 45%,transparent);outline-offset:1px}
+.progress-save{grid-column:1 / -1;height:34px;border-radius:7px;border:1px solid var(--border);background:var(--raised);color:var(--text);font-size:12px;font-weight:600;transition:background-color .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease)}
+.progress-save:hover{border-color:var(--accent-violet);color:var(--accent)}
+.progress-editor.is-dirty .progress-save{background:var(--accent-strong);border-color:var(--accent-strong);color:#fff}
+.progress-editor.is-dirty .progress-save:hover{background:#4338CA;color:#fff}
+.save-feedback{grid-column:1 / -1;min-height:14px;font-size:11px;color:var(--mint)}
+
+/* Wishlist rail */
+.wishlist-rail{padding:18px;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--surface);box-shadow:var(--panel-shadow)}
+.rail-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px}
+.rail-head .section-title{font-size:18px}
+.rail-total{font-size:12px;color:var(--muted)}
+.wish-list{display:grid}
+.wish-row{display:grid;grid-template-columns:36px minmax(0,1fr) 26px;align-items:center;gap:10px;padding:7px 6px;margin-inline:-6px;border-radius:8px;transition:background-color .2s var(--ease)}
+.wish-row + .wish-row{border-top:1px solid var(--border-subtle)}
+.wish-row:hover{background:var(--raised)}
+.wish-cover{overflow:hidden;border-radius:4px;background:var(--raised)}
+.wish-cover img{width:36px;aspect-ratio:2/3;object-fit:cover;transition:transform .35s var(--ease)}
+.wish-row:hover .wish-cover img{transform:translateY(-2px) scale(1.04)}
+.wish-title{font-size:13px;font-weight:600;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wish-author{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wish-remove{width:26px;height:26px;display:grid;place-items:center;border-radius:6px;color:var(--muted);font-size:11px;opacity:0;transition:opacity .2s var(--ease),color .2s var(--ease),background-color .2s var(--ease)}
+.wish-row:hover .wish-remove,.wish-remove:focus-visible{opacity:1}
+.wish-remove:hover{background:color-mix(in srgb,var(--accent-violet) 16%,transparent);color:var(--accent)}
+.rail-all{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding-top:12px;border-top:1px solid var(--border-subtle);width:100%;font-size:13px;font-weight:600;color:var(--accent)}
+.rail-all:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* Suggestions */
+.suggestions-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:14px}
+.book-card{display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--surface);transition:transform .3s var(--ease),border-color .25s var(--ease),box-shadow .3s var(--ease)}
+.book-card:hover{transform:translateY(-4px);border-color:var(--accent-violet);box-shadow:0 16px 32px -24px rgba(99,102,241,.9)}
+.card-cover{position:relative;overflow:hidden;background:var(--raised)}
+.card-cover img{width:100%;aspect-ratio:2/3;object-fit:cover;transition:transform .45s var(--ease)}
+.book-card:hover .card-cover img{transform:scale(1.035)}
+.card-body{padding:14px;display:flex;flex-direction:column;flex:1}
+.card-title{font-size:15px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-author{font-size:12px;color:var(--muted);margin-top:3px}
+.card-actions{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:12px}
+.card-details{flex:1;height:34px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--border);background:var(--raised);font-size:12px;font-weight:600;transition:border-color .2s var(--ease)}
+.card-details:hover{border-color:var(--accent-violet)}
+.card-fav{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--border);border-radius:7px;background:var(--raised);color:var(--accent-violet);font-size:13px;transition:border-color .2s var(--ease),color .2s var(--ease)}
+.card-fav:hover{border-color:var(--accent)}
+.card-fav[aria-pressed="true"]{color:#F472B6;border-color:var(--accent-violet)}
+.suggestions-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+
+/* Footer */
+.site-footer{margin-top:64px;background:var(--surface);border-top:1px solid var(--border);padding:40px 0 44px;color:var(--muted);font-size:13px}
+.footer-inner{max-width:1280px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;gap:28px}
+.footer-brand .logo{margin-bottom:8px}
+.footer-tagline{font-size:12px;color:var(--muted);max-width:240px}
+.copyright{display:block;margin-top:10px;font-size:11px;color:var(--muted)}
+.footer-title{font-size:12px;font-weight:600;color:var(--text-secondary);margin-bottom:10px}
+.footer-list{display:grid;gap:8px;font-size:13px}
+.footer-links a{display:inline-flex;align-items:center;gap:6px;color:var(--muted);transition:color .2s var(--ease),transform .2s var(--ease)}
+.footer-links a:hover{color:var(--text);transform:translateX(2px)}
+.privacy-box{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--raised)}
+.privacy-box i{color:var(--accent);margin-top:2px}
+.privacy-box strong{display:block;font-size:12px;color:var(--text);font-weight:600}
+.privacy-box span{font-size:11px;color:var(--muted)}
+
+/* Motion */
+.reveal{opacity:0;transform:translateY(12px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.is-in.reveal{opacity:1;transform:none}
+.toast{position:fixed;right:24px;bottom:24px;z-index:80;display:flex;align-items:center;gap:8px;padding:11px 16px;border:1px solid var(--accent-violet);border-radius:var(--radius-md);background:var(--raised);color:var(--text);font-size:13px;box-shadow:0 16px 40px -20px rgba(0,0,0,.8);opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .25s var(--ease),transform .25s var(--ease)}
+.toast.is-on{opacity:1;transform:none}
+.toast i{color:var(--accent)}
+
+@media (max-width:1080px){
+  .overview{grid-template-columns:minmax(0,1fr)}
+  .journal-grid{grid-template-columns:minmax(0,1fr);gap:32px}
+  .main-nav ul{gap:18px;font-size:14px}
+  .site-header__inner{padding:0 24px}
+  .page{padding:36px 24px 64px}
+  .section-nav{margin-inline:-24px;padding:10px 24px}
+}
+@media (max-width:760px){
+  .main-nav{display:none}
+  .suggestions-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .journal-body{grid-template-columns:minmax(0,1fr)}
+  .journal-row{grid-template-columns:52px minmax(0,1fr)}
+  .journal-cover img{width:52px}
+  .page-head{flex-direction:column;gap:6px}
+  .storage-note{padding-top:0}
+  .footer-inner{grid-template-columns:1fr 1fr}
+  .nav-pill--ghost{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.001ms !important;animation-duration:.001ms !important}
+  .reveal{opacity:1;transform:none}
+  .chart-fill{transform:none}
+}
+</style>
+<header class="site-header" data-kid="1">
+<div class="site-header__inner" data-kid="1-1">
+<a aria-label="BookDrop. — на головну сторінку" class="logo" data-kid="1-1-1" href="index.html">
+<svg aria-hidden="true" data-kid="1-1-1-1" fill="none" viewbox="0 0 28 24">
+<path d="M2 5h16c1.1 0 2 .9 2 2s-.9 2-2 2H2" stroke="currentColor" stroke-linecap="round" stroke-width="2.2"></path>
+<path d="M5 7h10" stroke="#6366F1" stroke-linecap="round" stroke-width="1.8"></path>
+<path d="M2 11h18c1.1 0 2 .9 2 2s-.9 2-2 2H2" stroke="currentColor" stroke-linecap="round" stroke-width="2.2"></path>
+<path d="M5 13h12" stroke="#6366F1" stroke-linecap="round" stroke-width="1.8"></path>
+<path d="M2 17h16c1.1 0 2 .9 2 2s-.9 2-2 2H2" stroke="currentColor" stroke-linecap="round" stroke-width="2.2"></path>
+<path d="M5 19h10" stroke="#6366F1" stroke-linecap="round" stroke-width="1.8"></path>
+</svg>
+<span class="logo-text" data-kid="1-1-1-2">ookDrop<span class="logo-dot" data-kid="1-1-1-2-1">.</span></span>
+</a>
+<nav aria-label="Головна навігація" class="main-nav" data-kid="1-1-2">
+<ul data-kid="1-1-2-1">
+<li data-kid="1-1-2-1-1"><a class="nav-link" data-kid="1-1-2-1-1-1" href="index.html">Головна</a></li>
+<li data-kid="1-1-2-1-2"><a class="nav-link" data-kid="1-1-2-1-2-1" href="index.html#matcher">Вайб-пошук</a></li>
+<li data-kid="1-1-2-1-3"><a class="nav-link" data-kid="1-1-2-1-3-1" href="index.html#media-hub">Медіа-хаб</a></li>
+<li data-kid="1-1-2-1-4"><a class="nav-link" data-kid="1-1-2-1-4-1" href="about.html">Про нас</a></li>
+<li data-kid="1-1-2-1-5"><a aria-current="page" class="nav-link is-active" data-kid="1-1-2-1-5-1" href="tracker.html">Мій простір</a></li>
+<li data-kid="1-1-2-1-6"><a class="nav-link" data-kid="1-1-2-1-6-1" href="community.html">Спільнота</a></li>
+</ul>
+</nav>
+<div class="header-actions" data-kid="1-1-3">
+<button aria-label="Перемкнути тему сайту" class="icon-btn" data-kid="1-1-3-1" data-theme-toggle="" type="button">
+<i aria-hidden="true" class="fa-solid fa-circle-half-stroke" data-kid="1-1-3-1-1"></i>
+</button>
+<a aria-label="Перейти у вішлист" class="wishlist-badge" data-kid="1-1-3-2" href="#wishlist">
+<i aria-hidden="true" class="fa-regular fa-heart" data-kid="1-1-3-2-1"></i>
+<span class="wishlist-count" data-header-wish="" data-kid="1-1-3-2-2">8</span>
+</a>
+<a class="btn btn-primary" data-kid="1-1-3-3" href="index.html#matcher">Підібрати книгу</a>
+<button aria-label="Відкрити головне меню" class="icon-btn" data-kid="1-1-3-4" type="button"><i class="fa-solid fa-bars" data-kid="1-1-3-4-1"></i></button>
+</div>
+</div>
+</header>
+<main class="page" data-kid="2" id="main-content">
+<div class="page-head" data-kid="2-1">
+<div data-kid="2-1-1">
+<h1 class="page-title" data-kid="2-1-1-1">Мій простір</h1>
+<p class="page-lede" data-kid="2-1-1-2">Зберігай книги й позначай сторінку, на якій зупинився.</p>
+</div>
+<p class="storage-note" data-kid="2-1-2"><i aria-hidden="true" class="fa-solid fa-lock" data-kid="2-1-2-1"></i>Дані зберігаються в цьому браузері</p>
+</div>
+<section aria-label="Огляд читання" class="overview" data-kid="2-2">
+<ul class="stat-grid" data-kid="2-2-1">
+<li data-kid="2-2-1-1" style="display:contents">
+<a class="stat" data-kid="2-2-1-1-1" href="#wishlist">
+<span class="stat-icon" data-kid="2-2-1-1-1-1"><i aria-hidden="true" class="fa-solid fa-bookmark" data-kid="2-2-1-1-1-1-1"></i></span>
+<strong class="stat-value" data-count="8" data-kid="2-2-1-1-1-2">8</strong>
+<span class="stat-label" data-kid="2-2-1-1-1-3">книг у вішлисті</span>
+<span class="stat-extra" data-kid="2-2-1-1-1-4"><b data-kid="2-2-1-1-1-4-1">3</b> у процесі читання</span>
+</a>
+</li>
+<li data-kid="2-2-1-2" style="display:contents">
+<a class="stat" data-kid="2-2-1-2-1" href="#journal">
+<span class="stat-icon" data-kid="2-2-1-2-1-1"><i aria-hidden="true" class="fa-solid fa-book-open" data-kid="2-2-1-2-1-1-1"></i></span>
+<strong class="stat-value" data-count="3" data-kid="2-2-1-2-1-2">3</strong>
+<span class="stat-label" data-kid="2-2-1-2-1-3">розпочато</span>
+<span class="stat-extra" data-kid="2-2-1-2-1-4"><b data-kid="2-2-1-2-1-4-1">524</b> сторінки прочитано</span>
+</a>
+</li>
+<li data-kid="2-2-1-3" style="display:contents">
+<a class="stat" data-kid="2-2-1-3-1" href="#journal">
+<span class="stat-icon" data-kid="2-2-1-3-1-1"><i aria-hidden="true" class="fa-solid fa-flag-checkered" data-kid="2-2-1-3-1-1-1"></i></span>
+<strong class="stat-value" data-count="2" data-kid="2-2-1-3-1-2">2</strong>
+<span class="stat-label" data-kid="2-2-1-3-1-3">прочитано</span>
+<span class="stat-extra" data-kid="2-2-1-3-1-4">остання — <b data-kid="2-2-1-3-1-4-1">«Тіні забутих предків»</b></span>
+</a>
+</li>
+<li data-kid="2-2-1-4" style="display:contents">
+<a class="stat" data-kid="2-2-1-4-1" href="#journal">
+<span class="stat-icon" data-kid="2-2-1-4-1-1"><i aria-hidden="true" class="fa-solid fa-file-lines" data-kid="2-2-1-4-1-1-1"></i></span>
+<strong class="stat-value" data-count="524" data-kid="2-2-1-4-1-2">524</strong>
+<span class="stat-label" data-kid="2-2-1-4-1-3">сторінок усього</span>
+<span class="stat-extra" data-kid="2-2-1-4-1-4">за <b data-kid="2-2-1-4-1-4-1">3</b> книжками</span>
+</a>
+</li>
+</ul>
+<section aria-labelledby="chart-title" class="chart-panel reveal" data-kid="2-2-2">
+<header class="chart-head" data-kid="2-2-2-1">
+<div data-kid="2-2-2-1-1">
+<h2 class="chart-title" data-kid="2-2-2-1-1-1" id="chart-title">Сторінки за 7 днів</h2>
+<p class="chart-range" data-kid="2-2-2-1-1-2">4–10 листопада 2026</p>
+</div>
+<p class="chart-total" data-kid="2-2-2-1-2"><strong data-kid="2-2-2-1-2-1">524</strong><span data-kid="2-2-2-1-2-2">сторінки</span></p>
+</header>
+<div aria-label="Прочитано сторінок: понеділок 96, вівторок 48, середа 132, четвер 36, п’ятниця 84, субота 56, неділя 72" class="chart-bars" data-kid="2-2-2-2" role="img">
+<div class="chart-col" data-kid="2-2-2-2-1"><span class="chart-value" data-kid="2-2-2-2-1-1">96</span><span class="chart-track" data-kid="2-2-2-2-1-2"><span class="chart-fill" data-kid="2-2-2-2-1-2-1" style="height:62%"></span></span><span class="chart-day" data-kid="2-2-2-2-1-3">Пн</span></div>
+<div class="chart-col" data-kid="2-2-2-2-2"><span class="chart-value" data-kid="2-2-2-2-2-1">48</span><span class="chart-track" data-kid="2-2-2-2-2-2"><span class="chart-fill" data-kid="2-2-2-2-2-2-1" style="height:31%"></span></span><span class="chart-day" data-kid="2-2-2-2-2-3">Вт</span></div>
+<div class="chart-col" data-kid="2-2-2-2-3"><span class="chart-value" data-kid="2-2-2-2-3-1">132</span><span class="chart-track" data-kid="2-2-2-2-3-2"><span class="chart-fill" data-kid="2-2-2-2-3-2-1" style="height:85%"></span></span><span class="chart-day" data-kid="2-2-2-2-3-3">Ср</span></div>
+<div class="chart-col" data-kid="2-2-2-2-4"><span class="chart-value" data-kid="2-2-2-2-4-1">36</span><span class="chart-track" data-kid="2-2-2-2-4-2"><span class="chart-fill" data-kid="2-2-2-2-4-2-1" style="height:23%"></span></span><span class="chart-day" data-kid="2-2-2-2-4-3">Чт</span></div>
+<div class="chart-col" data-kid="2-2-2-2-5"><span class="chart-value" data-kid="2-2-2-2-5-1">84</span><span class="chart-track" data-kid="2-2-2-2-5-2"><span class="chart-fill" data-kid="2-2-2-2-5-2-1" style="height:54%"></span></span><span class="chart-day" data-kid="2-2-2-2-5-3">Пт</span></div>
+<div class="chart-col" data-kid="2-2-2-2-6"><span class="chart-value" data-kid="2-2-2-2-6-1">56</span><span class="chart-track" data-kid="2-2-2-2-6-2"><span class="chart-fill" data-kid="2-2-2-2-6-2-1" style="height:36%"></span></span><span class="chart-day" data-kid="2-2-2-2-6-3">Сб</span></div>
+<div class="chart-col is-today" data-kid="2-2-2-2-7"><span class="chart-value" data-kid="2-2-2-2-7-1">72</span><span class="chart-track" data-kid="2-2-2-2-7-2"><span class="chart-fill is-today" data-kid="2-2-2-2-7-2-1" style="height:46%"></span></span><span class="chart-day" data-kid="2-2-2-2-7-3">Нд</span></div>
+</div>
+<div class="chart-legend" data-kid="2-2-2-3">
+<span data-kid="2-2-2-3-1">Серія читання: 7 днів поспіль</span>
+<span data-kid="2-2-2-3-2"><i aria-hidden="true" class="fa-solid fa-arrow-trend-up" data-kid="2-2-2-3-2-1" style="color:var(--accent)"></i> 75 сторінок/день</span>
+</div>
+</section>
+</section>
+<nav aria-label="Розділи мого простору" class="section-nav" data-kid="2-3">
+<a class="nav-pill is-active" data-kid="2-3-1" data-target="journal" href="#journal"><i aria-hidden="true" class="fa-solid fa-book-open" data-kid="2-3-1-1"></i>Щоденник<span class="pill-count" data-kid="2-3-1-2">3</span></a>
+<a class="nav-pill" data-kid="2-3-2" data-target="wishlist" href="#wishlist"><i aria-hidden="true" class="fa-regular fa-heart" data-kid="2-3-2-1"></i>Вішлист<span class="pill-count" data-kid="2-3-2-2" data-wish-pill="">8</span></a>
+<a class="nav-pill" data-kid="2-3-3" data-target="suggestions" href="#suggestions"><i aria-hidden="true" class="fa-solid fa-plus" data-kid="2-3-3-1"></i>Що додати</a>
+<a class="nav-pill nav-pill--ghost" data-kid="2-3-4" href="index.html#matcher"><i aria-hidden="true" class="fa-solid fa-wand-magic-sparkles" data-kid="2-3-4-1"></i>Підбір під настрій</a>
+</nav>
+<div class="journal-grid" data-kid="2-4">
+<section aria-labelledby="journal-title" class="section" data-kid="2-4-1" id="journal">
+<header class="section-head" data-kid="2-4-1-1">
+<h2 class="section-title" data-kid="2-4-1-1-1" id="journal-title">Щоденник читання</h2>
+<p class="section-count" data-kid="2-4-1-1-2">3 книжки</p>
+</header>
+<p class="section-hint" data-kid="2-4-1-2">Вкажи сторінку, на якій зупинився — число замінить попереднє.</p>
+<ul class="journal-list" data-kid="2-4-1-3">
+<li class="journal-row reveal" data-kid="2-4-1-3-1">
+<a aria-label="Мовчазна пацієнтка — деталі книги" class="journal-cover" data-kid="2-4-1-3-1-1" href="book-details.html">
+<img alt="Обкладинка «Мовчазна пацієнтка»" data-kid="2-4-1-3-1-1-1" decoding="async" loading="lazy" src="../../BookDrop/assets/covers/silent-patient.webp"/>
+</a>
+<div class="journal-body" data-kid="2-4-1-3-1-2">
+<div data-kid="2-4-1-3-1-2-1">
+<h3 class="journal-title" data-kid="2-4-1-3-1-2-1-1"><a data-kid="2-4-1-3-1-2-1-1-1" href="book-details.html">Мовчазна пацієнтка</a></h3>
+<p class="journal-author" data-kid="2-4-1-3-1-2-1-2">Алекс Майклідіс</p>
+<div class="progress-line" data-kid="2-4-1-3-1-2-1-3"><span data-kid="2-4-1-3-1-2-1-3-1" data-progress-text="">128 із 384 стор.</span><span class="pct" data-kid="2-4-1-3-1-2-1-3-2" data-progress-pct="">33%</span></div>
+<div class="progress-track" data-kid="2-4-1-3-1-2-1-4"><i data-kid="2-4-1-3-1-2-1-4-1" data-progress-bar="" style="width:33%"></i></div>
+</div>
+<form class="progress-editor" data-editor="" data-kid="2-4-1-3-1-2-2">
+<label class="progress-field" data-kid="2-4-1-3-1-2-2-1"><span data-kid="2-4-1-3-1-2-2-1-1">Поточна</span><input aria-label="Поточна сторінка" data-kid="2-4-1-3-1-2-2-1-2" inputmode="numeric" max="384" min="0" type="number" value="128"/></label>
+<label class="progress-field" data-kid="2-4-1-3-1-2-2-2"><span data-kid="2-4-1-3-1-2-2-2-1">Усього</span><input aria-label="Усього сторінок" data-kid="2-4-1-3-1-2-2-2-2" inputmode="numeric" max="2000" min="1" type="number" value="384"/></label>
+<button class="progress-save" data-kid="2-4-1-3-1-2-2-3" type="submit">Зберегти</button>
+<p aria-live="polite" class="save-feedback" data-kid="2-4-1-3-1-2-2-4"></p>
+</form>
+</div>
+</li>
+<li class="journal-row reveal" data-kid="2-4-1-3-2">
+<a aria-label="Дюна — деталі книги" class="journal-cover" data-kid="2-4-1-3-2-1" href="book-details.html">
+<img alt="Обкладинка «Дюна»" data-kid="2-4-1-3-2-1-1" decoding="async" loading="lazy" src="../../BookDrop/assets/covers/dune.webp"/>
+</a>
+<div class="journal-body" data-kid="2-4-1-3-2-2">
+<div data-kid="2-4-1-3-2-2-1">
+<h3 class="journal-title" data-kid="2-4-1-3-2-2-1-1"><a data-kid="2-4-1-3-2-2-1-1-1" href="book-details.html">Дюна</a></h3>
+<p class="journal-author" data-kid="2-4-1-3-2-2-1-2">Френк Герберт</p>
+<div class="progress-line" data-kid="2-4-1-3-2-2-1-3"><span data-kid="2-4-1-3-2-2-1-3-1" data-progress-text="">212 із 412 стор.</span><span class="pct" data-kid="2-4-1-3-2-2-1-3-2" data-progress-pct="">51%</span></div>
+<div class="progress-track" data-kid="2-4-1-3-2-2-1-4"><i data-kid="2-4-1-3-2-2-1-4-1" data-progress-bar="" style="width:51%"></i></div>
+</div>
+<form class="progress-editor" data-editor="" data-kid="2-4-1-3-2-2-2">
+<label class="progress-field" data-kid="2-4-1-3-2-2-2-1"><span data-kid="2-4-1-3-2-2-2-1-1">Поточна</span><input aria-label="Поточна сторінка" data-kid="2-4-1-3-2-2-2-1-2" inputmode="numeric" max="412" min="0" type="number" value="212"/></label>
+<label class="progress-field" data-kid="2-4-1-3-2-2-2-2"><span data-kid="2-4-1-3-2-2-2-2-1">Усього</span><input aria-label="Усього сторінок" data-kid="2-4-1-3-2-2-2-2-2" inputmode="numeric" max="2000" min="1" type="number" value="412"/></label>
+<button class="progress-save" data-kid="2-4-1-3-2-2-2-3" type="submit">Зберегти</button>
+<p aria-live="polite" class="save-feedback" data-kid="2-4-1-3-2-2-2-4"></p>
+</form>
+</div>
+</li>
+<li class="journal-row reveal" data-kid="2-4-1-3-3">
+<a aria-label="Тіні забутих предків — деталі книги" class="journal-cover" data-kid="2-4-1-3-3-1" href="book-details.html">
+<img alt="Обкладинка «Тіні забутих предків»" data-kid="2-4-1-3-3-1-1" decoding="async" loading="lazy" src="../../BookDrop/assets/covers/shadows-of-forgotten-ancestors.webp"/>
+</a>
+<div class="journal-body" data-kid="2-4-1-3-3-2">
+<div data-kid="2-4-1-3-3-2-1">
+<h3 class="journal-title" data-kid="2-4-1-3-3-2-1-1"><a data-kid="2-4-1-3-3-2-1-1-1" href="book-details.html">Тіні забутих предків</a></h3>
+<p class="journal-author" data-kid="2-4-1-3-3-2-1-2">Михайло Коцюбинський</p>
+<div class="progress-line" data-kid="2-4-1-3-3-2-1-3"><span data-kid="2-4-1-3-3-2-1-3-1" data-progress-text="">184 із 184 стор.</span><span class="pct" data-kid="2-4-1-3-3-2-1-3-2" data-progress-pct="">100%</span></div>
+<div class="progress-track" data-kid="2-4-1-3-3-2-1-4"><i data-kid="2-4-1-3-3-2-1-4-1" data-progress-bar="" style="width:100%"></i></div>
+<span class="badge-done" data-kid="2-4-1-3-3-2-1-5"><i aria-hidden="true" class="fa-solid fa-check" data-kid="2-4-1-3-3-2-1-5-1"></i>Прочитано</span>
+</div>
+<form class="progress-editor" data-editor="" data-kid="2-4-1-3-3-2-2">
+<label class="progress-field" data-kid="2-4-1-3-3-2-2-1"><span data-kid="2-4-1-3-3-2-2-1-1">Поточна</span><input aria-label="Поточна сторінка" data-kid="2-4-1-3-3-2-2-1-2" inputmode="numeric" max="184" min="0" type="number" value="184"/></label>
+<label class="progress-field" data-kid="2-4-1-3-3-2-2-2"><span data-kid="2-4-1-3-3-2-2-2-1">Усього</span><input aria-label="Усього сторінок" data-kid="2-4-1-3-3-2-2-2-2" inputmode="numeric" max="2000" min="1" type="number" value="184"/></label>
+<button class="progress-save" data-kid="2-4-1-3-3-2-2-3" type="submit">Зберегти</button>
+<p aria-live="polite" class="save-feedback" data-kid="2-4-1-3-3-2-2-4"></p>
+</form>
+</div>
+</li>
+</ul>
+</section>
+<aside aria-labelledby="wishlist-title" class="wishlist-rail reveal" data-kid="2-4-2" id="wishlist">
+<div class="rail-head" data-kid="2-4-2-1">
+<h2 class="section-title" data-kid="2-4-2-1-1" id="wishlist-title">Вішлист</h2>
+<p class="rail-total" data-kid="2-4-2-1-2" data-wish-label="">8 книг</p>
+</div>
+<ul class="wish-list" data-kid="2-4-2-2">
+<li class="wish-row" data-kid="2-4-2-2-1">
+<a aria-hidden="true" class="wish-cover" data-kid="2-4-2-2-1-1" href="book-details.html" tabindex="-1"><img alt="" data-kid="2-4-2-2-1-1-1" decoding="async" loading="lazy" src="../../BookDrop/assets/covers/the-secret-history.webp"/></a>
+<div data-kid="2-4-2-2-1-2">
+<h3 class="wish-title" data-kid="2-4-2-2-1-2-1"><a data-kid="2-4-2-2-1-2-1-1" href="book-details.html">Таємна історія</a></h3>
+<p class="wish-author" data-kid="2-4-2-2-1-2-2">Донна Тартт</p>
+</div>
+<button aria-label="Прибрати «Таємна історія» з вішлиста" class="wish-remove" data-kid="2-4-2-2-1-3" type="button"><i aria-hidden="true" class="fa-solid fa-xmark" data-kid="2-4-2-2-1-3-1"></i></button>
+</li>
+<li class="wish-row" data-kid="2-4-2-2-2">
+<a aria-hidden="true" class="wish-cover" data-kid="2-4-2-2-2-1" href="book-details.html" tabindex="-1"><img alt="" data-kid="2-4-2-2-2-1-1" decoding="async" loading="lazy" src="../../BookDrop/assets/covers/the-shining.webp"/></a>
+<div data-kid="2-4-2-2-2-2">
+<h3 class="wish-title" data-kid="2-4-2-2-2-2-1"><a data-kid="2-4-2-2-2-2-1-1" href="book-details.html">Сяйво</a></h3>
+<p class="wish-author" data-kid="2-4-2-2-2-2-2">Стівен Кінг</p>
+</div>
+<button aria-label="Прибрати «Сяйво» з вішлиста" class="wish-remove" data-kid="2-4-2-2-2-3" type="button"><i aria-hidden="true" class="fa-solid fa-xmark" data-kid="2-4-2-2-2-3-1"></i></button>
+</li>
+<li class="wish-row" data-kid="2-4-2-2-3">
+<a aria-hidden="true" class="wish-cover" data-kid="2-4-2-2-3-1" href="book-details.html" tabindex="-1"><img alt="" data-kid="2-4-2-2-3-1-1" decoding="async" loading="lazy" src="../../BookDrop/assets/covers/hyperion.webp"/></a>
+<div data-kid="2-4-2-2-3-2">
+<h3 class="wish-title" data-kid="2-4-2-2-3-2-1"><a data-kid="2-4-2-2-3-2-1-1" href="book-details.html">Гіперіон</a></h3>
+<p class="wish-author" data-kid="2-4-2-2-3-2-2">Ден Сіммонс</p>
+</div>
+<button aria-label="Прибрати «Гіперіон» з вішлиста" class="wish-remove" data-kid="2-4-2-2-3-3" type="button"><i aria-hidden="true" class="fa-solid fa-xmark" data-kid="2-4-2-2-3-3-1"></i></button>
+</li>
+<li class="wish-row" data-kid="2-4-2-2-4">
+<a aria-hidden="true" class="wish-cover" data-kid="2-4-2-2-4-1" href="book-details.html" tabindex="-1"><img alt="" data-kid="2-4-2-2-4-1-1" decoding="async" loading="lazy" src="../../BookDrop/assets/covers/misto.webp"/></a>
+<div data-kid="2-4-2-2-4-2">
+<h3 class="wish-title" data-kid="2-4-2-2-4-2-1"><a data-kid="2-4-2-2-4-2-1-1" href="book-details.html">Місто</a></h3>
+<p class="wish-author" data-kid="2-4-2-2-4-2-2">Валер’ян Підмогильний</p>
+</div>
+<button aria-label="Прибрати «Місто» з вішлиста" class="wish-remove" data-kid="2-4-2-2-4-3" type="button"><i aria-hidden="true" class="fa-solid fa-xmark" data-kid="2-4-2-2-4-3-1"></i></button>
+</li>
+<li class="wish-row" data-kid="2-4-2-2-5">
+<a aria-hidden="true" class="wish-cover" data-kid="2-4-2-2-5-1" href="book-details.html" tabindex="-1"><img alt="" data-kid="2-4-2-2-5-1-1" decoding="async" loading="lazy" src="../../BookDrop/assets/covers/voroshylovhrad.webp"/></a>
+<div data-kid="2-4-2-2-5-2">
+<h3 class="wish-title" data-kid="2-4-2-2-5-2-1"><a data-kid="2-4-2-2-5-2-1-1" href="book-details.html">Ворошиловград</a></h3>
+<p class="wish-author" data-kid="2-4-2-2-5-2-2">Сергій Жадан</p>
+</div>
+<button aria-label="Прибрати «Ворошиловград» з вішлиста" class="wish-remove" data-kid="2-4-2-2-5-3" type="button"><i aria-hidden="true" class="fa-solid fa-xmark" data-kid="2-4-2-2-5-3-1"></i></button>
+</li>
+<li class="wish-row" data-kid="2-4-2-2-6">
+<a aria-hidden="true" class="wish-cover" data-kid="2-4-2-2-6-1" href="book-details.html" tabindex="-1"><img alt="" data-kid="2-4-2-2-6-1-1" decoding="async" loading="lazy" src="../../BookDrop/assets/covers/rebecca.webp"/></a>
+<div data-kid="2-4-2-2-6-2">
+<h3 class="wish-title" data-kid="2-4-2-2-6-2-1"><a data-kid="2-4-2-2-6-2-1-1" href="book-details.html">Ребекка</a></h3>
+<p class="wish-author" data-kid="2-4-2-2-6-2-2">Дафна дю Мор’є</p>
+</div>
+<button aria-label="Прибрати «Ребекка» з вішлиста" class="wish-remove" data-kid="2-4-2-2-6-3" type="button"><i aria-hidden="true" class="fa-solid fa-xmark" data-kid="2-4-2-2-6-3-1"></i></button>
+</li>
+</ul>
+<a class="rail-all" data-kid="2-4-2-3" href="#wishlist">Усі 8 книг вішлиста <i aria-hidden="true" class="fa-solid fa-arrow-right" data-kid="2-4-2-3-1"></i></a>
+</aside>
+</div>
+<section aria-labelledby="suggestions-title" class="section" data-kid="2-5" id="suggestions">
+<header class="suggestions-head" data-kid="2-5-1">
+<div data-kid="2-5-1-1">
+<h2 class="section-title" data-kid="2-5-1-1-1" id="suggestions-title">Що додати до вішлиста</h2>
+<p class="section-hint" data-kid="2-5-1-1-2" style="margin-bottom:0">Добірка з різних жанрів. Натисни серце, щоб зберегти книгу.</p>
+</div>
+<button class="btn btn-outline" data-kid="2-5-1-2" data-refresh="" type="button"><i aria-hidden="true" class="fa-solid fa-arrows-rotate" data-kid="2-5-1-2-1"></i>Інші книги</button>
+</header>
+<ul class="suggestions-grid" data-kid="2-5-2">
+<li class="book-card reveal" data-kid="2-5-2-1">
+<div class="card-cover" data-kid="2-5-2-1-1"><img alt="Обкладинка «1984»" data-kid="2-5-2-1-1-1" decoding="async" loading="lazy" src="../../BookDrop/assets/covers/1984.webp"/></div>
+<div class="card-body" data-kid="2-5-2-1-2">
+<h3 class="card-title" data-kid="2-5-2-1-2-1">1984</h3>
+<p class="card-author" data-kid="2-5-2-1-2-2">Джордж Орвелл</p>
+<div class="card-actions" data-kid="2-5-2-1-2-3">
+<a class="card-details" data-kid="2-5-2-1-2-3-1" href="book-details.html">Деталі</a>
+<button aria-label="Додати «1984» у вішлист" aria-pressed="false" class="card-fav" data-kid="2-5-2-1-2-3-2" type="button"><i aria-hidden="true" class="fa-regular fa-heart" data-kid="2-5-2-1-2-3-2-1"></i></button>
+</div>
+</div>
+</li>
+<li class="book-card reveal" data-kid="2-5-2-2">
+<div class="card-cover" data-kid="2-5-2-2-1"><img alt="Обкладинка «Соляріс»" data-kid="2-5-2-2-1-1" decoding="async" loading="lazy" src="../../BookDrop/assets/covers/solaris.webp"/></div>
+<div class="card-body" data-kid="2-5-2-2-2">
+<h3 class="card-title" data-kid="2-5-2-2-2-1">Соляріс</h3>
+<p class="card-author" data-kid="2-5-2-2-2-2">Станіслав Лем</p>
+<div class="card-actions" data-kid="2-5-2-2-2-3">
+<a class="card-details" data-kid="2-5-2-2-2-3-1" href="book-details.html">Деталі</a>
+<button aria-label="Додати «Соляріс» у вішлист" aria-pressed="false" class="card-fav" data-kid="2-5-2-2-2-3-2" type="button"><i aria-hidden="true" class="fa-regular fa-heart" data-kid="2-5-2-2-2-3-2-1"></i></button>
+</div>
+</div>
+</li>
+<li class="book-card reveal" data-kid="2-5-2-3">
+<div class="card-cover" data-kid="2-5-2-3-1"><img alt="Обкладинка «Емма»" data-kid="2-5-2-3-1-1" decoding="async" loading="lazy" src="../../BookDrop/assets/covers/emma.webp"/></div>
+<div class="card-body" data-kid="2-5-2-3-2">
+<h3 class="card-title" data-kid="2-5-2-3-2-1">Емма</h3>
+<p class="card-author" data-kid="2-5-2-3-2-2">Джейн Остін</p>
+<div class="card-actions" data-kid="2-5-2-3-2-3">
+<a class="card-details" data-kid="2-5-2-3-2-3-1" href="book-details.html">Деталі</a>
+<button aria-label="Додати «Емма» у вішлист" aria-pressed="false" class="card-fav" data-kid="2-5-2-3-2-3-2" type="button"><i aria-hidden="true" class="fa-regular fa-heart" data-kid="2-5-2-3-2-3-2-1"></i></button>
+</div>
+</div>
+</li>
+<li class="book-card reveal" data-kid="2-5-2-4">
+<div class="card-cover" data-kid="2-5-2-4-1"><img alt="Обкладинка «Основа»" data-kid="2-5-2-4-1-1" decoding="async" loading="lazy" src="../../BookDrop/assets/covers/foundation.webp"/></div>
+<div class="card-body" data-kid="2-5-2-4-2">
+<h3 class="card-title" data-kid="2-5-2-4-2-1">Основа</h3>
+<p class="card-author" data-kid="2-5-2-4-2-2">Айзек Азімов</p>
+<div class="card-actions" data-kid="2-5-2-4-2-3">
+<a class="card-details" data-kid="2-5-2-4-2-3-1" href="book-details.html">Деталі</a>
+<button aria-label="Додати «Основа» у вішлист" aria-pressed="false" class="card-fav" data-kid="2-5-2-4-2-3-2" type="button"><i aria-hidden="true" class="fa-regular fa-heart" data-kid="2-5-2-4-2-3-2-1"></i></button>
+</div>
+</div>
+</li>
+</ul>
+</section>
+</main>
+<footer class="site-footer" data-kid="3">
+<div class="footer-inner" data-kid="3-1">
+<div class="footer-brand" data-kid="3-1-1">
+<a class="logo" data-kid="3-1-1-1" href="index.html"><span class="logo-text" data-kid="3-1-1-1-1">BookDrop<span class="logo-dot" data-kid="3-1-1-1-1-1">.</span></span></a>
+<p class="footer-tagline" data-kid="3-1-1-2">Хороші історії знаходять тебе. У правильний момент.</p>
+<small class="copyright" data-kid="3-1-1-3">© 2026 BookDrop.</small>
+</div>
+<div data-kid="3-1-2">
+<p class="footer-title" data-kid="3-1-2-1">Сторінки</p>
+<ul class="footer-list footer-links" data-kid="3-1-2-2">
+<li data-kid="3-1-2-2-1"><a data-kid="3-1-2-2-1-1" href="index.html">Головна</a></li>
+<li data-kid="3-1-2-2-2"><a data-kid="3-1-2-2-2-1" href="about.html">Про нас</a></li>
+<li data-kid="3-1-2-2-3"><a data-kid="3-1-2-2-3-1" href="tracker.html">Мій простір</a></li>
+<li data-kid="3-1-2-2-4"><a data-kid="3-1-2-2-4-1" href="community.html">Спільнота</a></li>
+</ul>
+</div>
+<div data-kid="3-1-3">
+<p class="footer-title" data-kid="3-1-3-1">Соцмережі</p>
+<ul class="footer-list footer-links" data-kid="3-1-3-2">
+<li data-kid="3-1-3-2-1"><a data-kid="3-1-3-2-1-1" href="https://instagram.com" rel="noopener noreferrer" target="_blank"><i aria-hidden="true" class="fa-brands fa-instagram" data-kid="3-1-3-2-1-1-1"></i>Instagram</a></li>
+<li data-kid="3-1-3-2-2"><a data-kid="3-1-3-2-2-1" href="community.html">Контакти</a></li>
+</ul>
+</div>
+<div class="privacy-box" data-kid="3-1-4">
+<i aria-hidden="true" class="fa-solid fa-circle-info" data-kid="3-1-4-1"></i>
+<div data-kid="3-1-4-2">
+<strong data-kid="3-1-4-2-1">Дані зберігаються локально у твоєму браузері</strong>
+<span data-kid="3-1-4-2-2">Без реєстрації та трекінгу (localStorage)</span>
+</div>
+</div>
+</div>
+</footer>
+<div aria-live="polite" class="toast" data-kid="4" id="toast" role="status"><i aria-hidden="true" class="fa-solid fa-check" data-kid="4-1"></i><span data-kid="4-2"></span></div>
+<script>
+(function () {
+  const root = document.documentElement;
+  document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const isLight = root.getAttribute('data-theme') === 'light';
+      root.setAttribute('data-theme', isLight ? 'dark' : 'light');
+    });
+  });
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-in');
+      io.unobserve(entry.target);
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+  const chart = document.querySelector('.chart-panel');
+  if (chart) {
+    const chartIo = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        chart.classList.add('is-in');
+        chartIo.unobserve(chart);
+      });
+    }, { threshold: 0.25 });
+    chartIo.observe(chart);
+  }
+
+  const toLocale = (n) => n.toLocaleString('uk-UA').replace(/\u00A0/g, ' ');
+  document.querySelectorAll('.stat-value[data-count]').forEach((el) => {
+    const target = Number(el.dataset.count);
+    const start = performance.now();
+    const tick = (now) => {
+      const p = Math.min(1, (now - start) / 600);
+      el.textContent = toLocale(Math.round(target * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+
+  const pills = Array.from(document.querySelectorAll('.nav-pill[data-target]'));
+  const sections = pills.map((pill) => document.getElementById(pill.dataset.target)).filter(Boolean);
+  if (sections.length) {
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        pills.forEach((p) => p.classList.toggle('is-active', p.dataset.target === entry.target.id));
+      });
+    }, { rootMargin: '-150px 0px -55% 0px', threshold: 0 });
+    sections.forEach((s) => spy.observe(s));
+  }
+  pills.forEach((pill) => {
+    pill.addEventListener('click', (event) => {
+      const target = document.getElementById(pill.dataset.target);
+      if (!target) return;
+      event.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      pills.forEach((p) => p.classList.toggle('is-active', p === pill));
+    });
+  });
+
+  document.querySelectorAll('[data-editor]').forEach((form) => {
+    const row = form.closest('.journal-row');
+    const bar = row.querySelector('[data-progress-bar]');
+    const text = row.querySelector('[data-progress-text]');
+    const pctEl = row.querySelector('[data-progress-pct]');
+    const feedback = form.querySelector('.save-feedback');
+    const inputs = form.querySelectorAll('input');
+    inputs.forEach((input) => input.addEventListener('input', () => form.classList.add('is-dirty')));
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const total = Math.max(1, Number(inputs[1].value));
+      const current = Math.max(0, Math.min(total, Number(inputs[0].value) || 0));
+      inputs[0].value = current;
+      inputs[1].value = total;
+      const pct = Math.round((current / total) * 100);
+      bar.style.width = pct + '%';
+      text.textContent = current + ' із ' + total + ' стор.';
+      pctEl.textContent = pct + '%';
+      form.classList.remove('is-dirty');
+      feedback.textContent = 'Збережено';
+      clearTimeout(form._timer);
+      form._timer = setTimeout(() => { feedback.textContent = ''; }, 1800);
+    });
+  });
+
+  const headerWish = document.querySelector('[data-header-wish]');
+  const pillWish = document.querySelector('[data-wish-pill]');
+  const wishLabel = document.querySelector('[data-wish-label]');
+  let saved = 8;
+  const sync = () => {
+    if (headerWish) headerWish.textContent = saved;
+    if (pillWish) pillWish.textContent = saved;
+    if (wishLabel) wishLabel.textContent = saved + ' книг';
+  };
+
+  const toast = document.getElementById('toast');
+  const toastText = toast.querySelector('span');
+  let toastTimer;
+  const showToast = (message) => {
+    toastText.textContent = message;
+    toast.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('is-on'), 2000);
+  };
+
+  document.querySelectorAll('.wish-remove').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const row = btn.closest('.wish-row');
+      row.style.opacity = '0';
+      row.style.transform = 'translateX(6px)';
+      saved = Math.max(0, saved - 1);
+      sync();
+      showToast('Прибрано з вішлиста');
+      setTimeout(() => { row.style.display = 'none'; }, 220);
+    });
+  });
+
+  document.querySelectorAll('.card-fav').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const pressed = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', String(!pressed));
+      btn.querySelector('i').className = pressed ? 'fa-regular fa-heart' : 'fa-solid fa-heart';
+      if (!pressed) {
+        saved += 1;
+        sync();
+        showToast('Додано у вішлист');
+      }
+    });
+  });
+
+  const refresh = document.querySelector('[data-refresh]');
+  if (refresh) {
+    refresh.addEventListener('click', () => {
+      const icon = refresh.querySelector('i');
+      icon.style.transition = 'transform .5s ease';
+      icon.style.transform = 'rotate(180deg)';
+      setTimeout(() => { icon.style.transform = ''; }, 520);
+    });
+  }
+})();
+</script></div>
+</body></html>
